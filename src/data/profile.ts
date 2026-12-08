@@ -50,7 +50,7 @@ export const profileData = {
         phoneHref: 'tel:+237696731837',
         linkedin: 'https://www.linkedin.com/in/nasaire',
         github: 'https://github.com/YNasaire',
-        portfolio: 'https://portfolioperso-2opi.onrender.com/',
+        portfolio: 'https://nasaire.nassaramadji.portfolio.nb-mind.com/',
     },
     cv: {
         url: '/cv-nassaramadji-nasaire.pdf',

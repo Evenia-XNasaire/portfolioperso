@@ -468,7 +468,7 @@ export function ContactSection() {
                                             rel="noopener noreferrer"
                                             className="inline-flex items-center gap-1 break-all font-semibold text-slate-900 hover:text-blue-700 dark:text-white dark:hover:text-sky-300"
                                         >
-                                            <span>portfolioperso-2opi.onrender.com</span>
+                                            <span>nasaire.nassaramadji.portfolio.nb-mind.com</span>
                                             <ExternalLink size={13} aria-hidden="true" />
                                         </a>
                                     </dd>

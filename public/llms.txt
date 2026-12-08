@@ -1,0 +1,41 @@
+# NASSARAMADJI Nasaire
+
+> Portfolio officiel de NASSARAMADJI Nasaire (Nasaire Nassaramadji) — Full-Stack Developer | DevOps Engineer | Data Science Enthusiast, basé à Yaoundé, Cameroun.
+
+- URL officielle : https://nasaire.nassaramadji.portfolio.nb-mind.com/
+- URL miroir Render : https://portfolioperso-2opi.onrender.com/
+- CV PDF : https://nasaire.nassaramadji.portfolio.nb-mind.com/cv-nassaramadji-nasaire.pdf
+
+## Formation
+
+- **Master 1 Informatique — Spécialisation Data Science** (2026–2027, En cours), Université de Yaoundé I
+- **Licence 3 Sciences des données** (2025–2026), Université de Yaoundé I
+
+## Projets majeurs
+
+- **Evenia Ticket** (https://evenia.arited.org) : Plateforme de billetterie numérique et gestion événementielle (React, Spring Boot, Flutter / React Native, PostgreSQL). Développé en équipe de 2 avec un tuteur technique dans le cadre du stage chez ARITeD (Evenia Anngara). GitHub organisation : https://github.com/Evenia-XNasaire
+- **Academia Connect** (https://academia.nb-mind.com) : Plateforme web et mobile de suivi scolaire, gestion académique et financière. Conception, modélisation, codification, déploiement et maintenance réalisés seul par NASSARAMADJI Nasaire.
+- **MarUnas** (https://marunas.nb-mind.com) : Projet personnel — plateforme e-commerce et logistique au Cameroun. Conception, modélisation, codification, déploiement et maintenance réalisés seul par NASSARAMADJI Nasaire.
+- **VisionLab** (https://visionlab.nb-mind.com) : Studio interactif de traitement d'images (transformée de Fourier FFT, morphologie mathématique, détection de contours, segmentation) développé seul pour l'Université de Yaoundé I.
+
+## Architecture & Modélisation
+
+- Formalisation logicielle complète avec **8 diagrammes UML** (architecture en composants, patrons GoF, automates à états, séquences) et **11 workflows BPMN 2.0** issus du système CIVICA.
+
+## Compétences techniques
+
+- **Frontend & Mobile** : React, React Native, TypeScript, Vite, Tailwind CSS
+- **Backend & API REST** : Java, Spring Boot, PHP, Laravel, Node.js
+- **Bases de données** : PostgreSQL, MySQL
+- **DevOps & Déploiement** : Docker, Linux, Git, Contabo VPS, AWS, Render, Vercel
+- **Data Science & Calcul scientifique** : Python, R, MATLAB, traitement d'images
+
+## Langues & Contact
+
+- Français : Courant (langue maternelle)
+- Anglais : Intermédiaire / Opérationnel
+- E-mail : nasairenassaramadji40@gmail.com
+- Téléphone : +237 696 731 837
+- LinkedIn : https://www.linkedin.com/in/nasaire
+- GitHub : https://github.com/YNasaire
+

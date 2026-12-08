@@ -1,5 +1,22 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://portfolioperso-2opi.onrender.com/sitemap.xml
+User-agent: Googlebot
+Allow: /
 
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+Sitemap: https://nasaire.nassaramadji.portfolio.nb-mind.com/sitemap.xml
