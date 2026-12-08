@@ -1,0 +1,581 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="CV de Nasaire Nassaramadji — Développeur Full-Stack Web & Mobile.">
+<title>CV — Nasaire Nassaramadji</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --navy: #142238;
+  --navy2: #1d304b;
+  --blue: #2563eb;
+  --ink: #1e293b;
+  --muted: #64748b;
+  --pale: #e8eef7;
+  --white: #fff;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Inter, Arial, sans-serif;
+  background: #eef2f7;
+  color: var(--ink);
+  padding: 22px;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* FORMAT A4 */
+.cv {
+  width: 210mm;
+  height: 297mm;
+  margin: 0 auto;
+  background: var(--white);
+  display: grid;
+  grid-template-columns: 32% 68%;
+  box-shadow: 0 12px 40px #14223820;
+  overflow: hidden;
+}
+
+aside {
+  background: var(--navy);
+  color: #f8fafc;
+  padding: 28px 21px;
+}
+
+main {
+  padding: 29px 27px 23px;
+}
+
+h1, h2, h3, p {
+  margin-top: 0;
+}
+
+/* IDENTITÉ */
+h1 {
+  font-size: 34px;
+  line-height: 1.12;
+  letter-spacing: -.8px;
+  color: #0f172a;
+  margin-bottom: 11px;
+}
+
+.role {
+  font-size: 13px;
+  line-height: 1.55;
+  font-weight: 700;
+  color: var(--blue);
+  margin-bottom: 18px;
+}
+
+.intro {
+  font-size: 11.5px;
+  line-height: 1.6;
+  text-align: justify;
+  margin-bottom: 19px;
+}
+
+/* SECTIONS PRINCIPALES */
+.section {
+  margin-bottom: 17px;
+  break-inside: avoid;
+}
+
+.section h2 {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-bottom: 1.5px solid var(--pale);
+  padding-bottom: 7px;
+  margin-bottom: 10px;
+  color: #0f172a;
+}
+
+/* COLONNE LATÉRALE */
+.side-section {
+  margin-bottom: 18px;
+  break-inside: avoid;
+}
+
+.side-section h2 {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .8px;
+  color: #b8c8dd;
+  border-bottom: 1px solid #40516a;
+  padding-bottom: 7px;
+  margin-bottom: 10px;
+}
+
+/* CONTACT */
+.contact {
+  font-size: 10.5px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.contact div {
+  margin-bottom: 8px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* COMPÉTENCES */
+.group {
+  margin-bottom: 12px;
+}
+
+.group h3 {
+  font-size: 10.5px;
+  color: #d8e4f2;
+  margin-bottom: 7px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.tag {
+  font-size: 9.5px;
+  background: #2a3d59;
+  color: #edf4fc;
+  padding: 5px 7px;
+  border-radius: 4px;
+}
+
+.side-list {
+  padding: 0 0 0 13px;
+  margin: 0;
+}
+
+.side-list li {
+  font-size: 10.5px;
+  line-height: 1.5;
+  margin-bottom: 6px;
+}
+
+.language {
+  font-size: 10.5px;
+  margin-bottom: 8px;
+}
+
+.language span {
+  color: #aabbd0;
+}
+
+/* PROJETS ET EXPÉRIENCES */
+.item {
+  margin-bottom: 13px;
+  break-inside: avoid;
+}
+
+.item-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: baseline;
+  margin-bottom: 4px;
+}
+
+.item-title {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #142238;
+}
+
+.date {
+  font-size: 10px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.tech {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--blue);
+  line-height: 1.5;
+  margin-bottom: 5px;
+}
+
+.desc {
+  font-size: 10.5px;
+  line-height: 1.5;
+  margin-bottom: 4px;
+}
+
+.link {
+  font-size: 10px;
+  color: var(--blue);
+  font-weight: 600;
+}
+
+/* FORMATION */
+.edu-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: #142238;
+  margin-bottom: 3px;
+}
+
+.edu-sub {
+  font-size: 10px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* NOTE */
+.note {
+  font-size: 9px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+/* IMPRESSION */
+@page {
+  size: A4;
+  margin: 0;
+}
+
+@media print {
+  html, body {
+    width: 210mm;
+    height: 297mm;
+    padding: 0;
+    margin: 0;
+    background: #fff;
+  }
+
+  .cv {
+    width: 210mm;
+    height: 297mm;
+    min-height: 297mm;
+    margin: 0;
+    box-shadow: none;
+    overflow: hidden;
+  }
+
+  a {
+    text-decoration: none;
+  }
+}
+
+/* ADAPTATION ÉCRAN */
+@media screen and (max-width: 850px) {
+  body { padding: 0; }
+
+  .cv {
+    width: 100%;
+    min-height: 100vh;
+    height: auto;
+    grid-template-columns: 34% 66%;
+  }
+
+  aside { padding: 18px 12px; }
+
+  main { padding: 20px 14px; }
+
+  h1 { font-size: 25px; }
+}
+
+@media screen and (max-width: 560px) {
+  .cv { display: block; }
+  aside { padding: 22px; }
+  main { padding: 24px 20px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="cv">
+
+
+<!-- COLONNE GAUCHE -->
+<aside>
+
+  <section class="side-section">
+    <h2>Contact</h2>
+    <div class="contact">
+      <div>Yaoundé, Cameroun</div>
+      <div><a href="mailto:nasairenassaramadji40@gmail.com">nasairenassaramadji40@gmail.com</a></div>
+      <div><a href="tel:+237696731837">+237 696 731 837</a></div>
+      <div><a href="https://portfolioperso-2opi.onrender.com/" target="_blank" rel="noopener">Portfolio</a></div>
+      <div><a href="https://www.linkedin.com/in/nasaire" target="_blank" rel="noopener">LinkedIn nasaire</a></div>
+    </div>
+  </section>
+
+  <section class="side-section">
+    <h2>Compétences techniques</h2>
+
+    <div class="group">
+      <h3>Langages</h3>
+      <div class="tags">
+        <span class="tag">Python</span>
+        <span class="tag">R</span>
+        <span class="tag">MatLab</span>
+        <span class="tag">JavaScript</span>
+        <span class="tag">TypeScript</span>
+        <span class="tag">Java</span>
+        <span class="tag">PHP</span>
+        <span class="tag">Kotlin</span>
+      </div>
+    </div>
+
+    <div class="group">
+      <h3>Développement Full-Stack</h3>
+      <div class="tags">
+        <span class="tag">React.js</span>
+        <span class="tag">HTML5</span>
+        <span class="tag">CSS3</span>
+        <span class="tag">Vite</span>
+        <span class="tag">Node.js</span>
+        <span class="tag">Express.js</span>
+        <span class="tag">Laravel</span>
+        <span class="tag">Spring Boot</span>
+        <span class="tag">React Native</span>
+        <span class="tag">Android</span>
+      </div>
+    </div>
+
+    <div class="group">
+      <h3>Data & bases de données</h3>
+      <div class="tags">
+        <span class="tag">Data Science</span>
+        <span class="tag">Analyse de données</span>
+        <span class="tag">PostgreSQL</span>
+        <span class="tag">MySQL</span>
+      </div>
+    </div>
+
+    <div class="group">
+      <h3>DevOps & environnements</h3>
+      <div class="tags">
+        <span class="tag">Linux</span>
+        <span class="tag">Git</span>
+        <span class="tag">Docker</span>
+        <span class="tag">AWS</span>
+        <span class="tag">Render</span>
+        <span class="tag">Vercel</span>
+        <span class="tag">Contabo</span>
+        <span class="tag">Hostinger</span>
+      </div>
+    </div>
+
+    <div class="group">
+      <h3>IA & outils</h3>
+      <div class="tags">
+        <span class="tag">IA générative</span>
+        <span class="tag">Prompt engineering</span>
+        <span class="tag">ChatGPT</span>
+        <span class="tag">Claude</span>
+        <span class="tag">Gemini</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="side-section">
+    <h2>Langues</h2>
+    <div class="language">Français <span>: courant</span></div>
+    <div class="language">Anglais <span>: intermédiaire</span></div>
+  </section>
+
+  <section class="side-section">
+    <h2>Centres d’intérêt</h2>
+    <ul class="side-list">
+      <li>Intelligence artificielle et apprentissage automatique</li>
+      <li>Science des données et systèmes distribués</li>
+      <li>Ingénierie logicielle et DevOps</li>
+      <li>Recherche et innovation technologique</li>
+    </ul>
+  </section>
+
+</aside>
+
+<!-- COLONNE DROITE -->
+<main>
+
+  <header>
+    <h1>NASAIRE<br>NASSARAMADJI</h1>
+
+    <div class="role">
+      FULL-STACK DEVELOPER&nbsp; | &nbsp;DEVOPS&nbsp; | &nbsp;DATA SCIENTIST
+    </div>
+
+    <p class="intro">
+      Étudiant en Master 1 Informatique, spécialisation Data Science,
+      à l’Université de Yaoundé I. Profil polyvalent à l’intersection
+      du développement logiciel, de l’ingénierie DevOps et de
+      l’exploitation des données. Je conçois et développe des
+      applications web et mobiles, des API et des plateformes
+      numériques, tout en m’intéressant aux méthodes d’intelligence
+      artificielle, à l’analyse de données et aux systèmes informatiques.
+      Motivé par les projets qui associent recherche, expérimentation
+      et réalisation d’une solution concrète.
+    </p>
+  </header>
+
+  <section class="section">
+    <h2>Projets & expériences</h2>
+
+    <!-- MARUNAS -->
+    <article class="item">
+      <div class="item-head">
+        <div class="item-title">MarUnas : Marketplace e-commerce</div>
+        <div class="date">2026 – aujourd’hui</div>
+      </div>
+
+      <div class="tech">
+        Spring Boot (Java) · React · React Native · Docker · AWS · API REST
+      </div>
+
+      <p class="desc">
+        Conception et développement d’une plateforme de commerce
+        numérique destinée aux commerçants et aux acheteurs. Le projet
+        comprend la gestion de boutiques, de catalogues, de commandes
+        et de services associés, avec une approche orientée vers la
+        digitalisation des activités commerciales.
+      </p>
+
+      <a class="link" href="https://marunas.nb-mind.com/" target="_blank" rel="noopener">
+        marunas.nb-mind.com ↗
+      </a>
+    </article>
+
+    <!-- EVENIA TICKET -->
+    <article class="item">
+      <div class="item-head">
+        <div class="item-title">Evenia Ticket : Plateforme de billetterie</div>
+        <div class="date">2023 – aujourd’hui</div>
+      </div>
+
+      <div class="tech">
+        Laravel · PHP · React · React Native · PostgreSQL · Docker · AWS
+      </div>
+
+      <p class="desc">
+        Développeur principal de la plateforme de billetterie.
+        Pilotage du développement et contribution à la conception,
+        à l’évolution et à l’intégration des composantes backend,
+        frontend et base de données. Participation à la mise en
+        œuvre des fonctionnalités de billetterie, de génération
+        de billets QR, de contrôle des accès et de gestion des
+        organisateurs.
+      </p>
+
+      <a class="link" href="https://evenia.arited.org" target="_blank" rel="noopener">
+        evenia.arited.org ↗
+      </a>
+    </article>
+
+    <!-- ACADEMIA CONNECT -->
+    <article class="item">
+      <div class="item-head">
+        <div class="item-title">Academia Connect : Plateforme de gestion académique</div>
+        <div class="date">2025 – présent</div>
+      </div>
+
+      <div class="tech">
+        Spring Boot (Java) · React · React Native · Docker · AWS · API REST
+      </div>
+
+      <p class="desc">
+        Conception et développement d’une plateforme numérique
+        multi-établissements dédiée à la gestion académique et
+        administrative. Développement d’une architecture centralisée,
+        d’interfaces web, desktop et mobiles ainsi que de services backend
+        permettant la gestion des processus métiers et des données
+        académiques à travers des API REST.
+      </p>
+
+      <a class="link" href="https://academia.nb-mind.com" target="_blank" rel="noopener">
+        academia.nb-mind.com ↗
+      </a>
+    </article>
+
+    <!-- VISIONLAB -->
+    <article class="item">
+      <div class="item-head">
+        <div class="item-title">VisionLab : Application de traitement d’images</div>
+        <div class="date">2026</div>
+      </div>
+
+      <div class="tech">
+        React · Vite · Traitement d’images · Déploiement web
+      </div>
+
+      <p class="desc">
+        Réalisation d’une plateforme web interactive de traitement
+        d’images dans un contexte académique à l’Université de Yaoundé I,
+        autour de la manipulation de données visuelles et d’outils pratiques.
+      </p>
+
+      <a class="link" href="https://visionlab.nb-mind.com/" target="_blank" rel="noopener">
+        visionlab.nb-mind.com ↗
+      </a>
+    </article>
+
+  </section>
+
+  <!-- FORMATION -->
+  <section class="section">
+    <h2>Formation</h2>
+
+    <div class="item">
+      <div class="edu-title">
+        Master 1 Informatique : spécialisation Data Science
+      </div>
+      <div class="edu-sub">
+        Université de Yaoundé I, Cameroun ·
+        Année académique 2026–2027 · En cours
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="edu-title">
+        Licence en Informatique : parcours Sciences des données
+      </div>
+      <div class="edu-sub">
+        Université de Yaoundé I, Cameroun ·
+        Licence 3 : année académique 2025–2026
+      </div>
+    </div>
+  </section>
+
+  <!-- DOMAINES SCIENTIFIQUES -->
+  <section class="section">
+    <h2>Domaines d’intérêt scientifique</h2>
+    <p class="desc">
+      Apprentissage automatique et intelligence artificielle ·
+      Science des données · Apprentissage distribué · Systèmes et
+      applications intelligents · Ingénierie logicielle ·
+      Déploiement et fiabilité des applications.
+    </p>
+  </section>
+
+</main>
+
+
+</div>
+
+</body>
+</html>

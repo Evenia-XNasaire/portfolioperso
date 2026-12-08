@@ -3,21 +3,269 @@
 @tailwind utilities;
 
 :root {
+    color-scheme: light dark;
+
+    --surface-page-light: #f8fafc;
+    --surface-page-dark: #050a18;
+    --surface-card-light: #ffffff;
+    --surface-card-dark: #0b1429;
+    --surface-elevated-light: #f1f5f9;
+    --surface-elevated-dark: #101c38;
+
+    --ink-primary-light: #0f172a;
+    --ink-primary-dark: #f8fafc;
+    --ink-muted-light: #475569;
+    --ink-muted-dark: #94a3b8;
+
+    --accent-light: #1d4ed8;
+    --accent-dark: #38bdf8;
+    --border-subtle-light: rgba(15, 23, 42, 0.1);
+    --border-subtle-dark: rgba(148, 163, 184, 0.16);
+
+    --surface-page: var(--surface-page-light);
+    --surface-card: var(--surface-card-light);
+    --surface-elevated: var(--surface-elevated-light);
+    --ink-primary: var(--ink-primary-light);
+    --ink-muted: var(--ink-muted-light);
+    --accent-color: var(--accent-light);
+    --border-subtle: var(--border-subtle-light);
+
+    --scrollbar-track: #e2e8f0;
+    --scrollbar-thumb: #64748b;
+
+    @media (prefers-color-scheme: dark) {
+        --surface-page: var(--surface-page-dark);
+        --surface-card: var(--surface-card-dark);
+        --surface-elevated: var(--surface-elevated-dark);
+        --ink-primary: var(--ink-primary-dark);
+        --ink-muted: var(--ink-muted-dark);
+        --accent-color: var(--accent-dark);
+        --border-subtle: var(--border-subtle-dark);
+        --scrollbar-track: #0b1429;
+        --scrollbar-thumb: #475569;
+    }
+
+    @supports (color: light-dark(white, black)) {
+        --surface-page: light-dark(var(--surface-page-light), var(--surface-page-dark));
+        --surface-card: light-dark(var(--surface-card-light), var(--surface-card-dark));
+        --surface-elevated: light-dark(var(--surface-elevated-light), var(--surface-elevated-dark));
+        --ink-primary: light-dark(var(--ink-primary-light), var(--ink-primary-dark));
+        --ink-muted: light-dark(var(--ink-muted-light), var(--ink-muted-dark));
+        --accent-color: light-dark(var(--accent-light), var(--accent-dark));
+        --border-subtle: light-dark(var(--border-subtle-light), var(--border-subtle-dark));
+        --scrollbar-track: light-dark(#e2e8f0, #0b1429);
+        --scrollbar-thumb: light-dark(#64748b, #475569);
+    }
+
+    &:has(> head > meta[name='color-scheme'][content='dark']) {
+        color-scheme: dark;
+    }
+
+    &:has(> head > meta[name='color-scheme'][content='light']) {
+        color-scheme: light;
+    }
+
+    accent-color: var(--accent-color);
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+/* Fallback for browsers lacking :has() on :root */
+html.dark {
     color-scheme: dark;
+}
+
+html:not(.dark) {
+    color-scheme: light;
+}
+
+@supports not (scrollbar-color: auto) {
+    html::-webkit-scrollbar {
+        width: 10px;
+        height: 10px;
+    }
+    html::-webkit-scrollbar-track {
+        background: var(--scrollbar-track);
+    }
+    html::-webkit-scrollbar-thumb {
+        background: var(--scrollbar-thumb);
+        border-radius: 9999px;
+    }
+}
+
+html {
+    background-color: var(--surface-page);
+    color: var(--ink-primary);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    line-height: 1.5;
+    overflow-x: clip;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
 }
 
 body {
     margin: 0;
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--surface-page);
+    color: var(--ink-primary);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-html {
-    scroll-behavior: smooth;
+h1, h2, h3 {
+    text-wrap: balance;
 }
 
-/* Custom transitions */
-.transition-slow {
-    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+p {
+    text-wrap: pretty;
+}
+
+/* Accessible visually-hidden utility (reveals on focus-within for skip links) */
+.visually-hidden:where(:not(:focus-within, :active)) {
+    position: absolute !important;
+    clip-path: inset(50%) !important;
+    overflow: hidden !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    white-space: nowrap !important;
+}
+
+.skip-link:focus-visible {
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    z-index: 200;
+    padding: 0.75rem 1.25rem;
+    border-radius: 0.75rem;
+    background-color: #1d4ed8;
+    color: #ffffff;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 12px 30px rgba(2, 6, 23, 0.35);
+}
+
+/* Accessible focus outlines */
+:where(a:any-link, button, input, textarea, select, summary, [tabindex]):focus-visible {
+    outline: 3px solid var(--accent-color);
+    outline-offset: 3px;
+}
+
+@media (forced-colors: active) {
+    :where(a:any-link, button, input, textarea, select):focus-visible {
+        outline: 3px solid Highlight;
+        outline-offset: 3px;
+    }
+    .nav-active-pill {
+        border: 2px solid Highlight;
+    }
+}
+
+/* Scroll progress indicator (native scroll-timeline with JS transform fallback) */
+.scroll-progress-bar {
+    position: fixed;
+    inset-block-start: 0;
+    inset-inline: 0;
+    height: 3px;
+    z-index: 100;
+    transform-origin: 0 50%;
+    pointer-events: none;
+    background: linear-gradient(90deg, #2563eb 0%, #38bdf8 55%, #0ea5e9 100%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+        @keyframes grow-scroll-progress {
+            from {
+                transform: scaleX(0);
+            }
+            to {
+                transform: scaleX(1);
+            }
+        }
+
+        .scroll-progress-bar {
+            animation: grow-scroll-progress auto linear;
+            animation-timeline: scroll(root block);
+        }
+    }
+}
+
+/* Scrollspy native CSS support + fallback */
+.scrollspy-nav {
+    scroll-target-group: auto;
+}
+
+.scrollspy-link:is(:target-current, .target-current) {
+    color: var(--accent-color);
+    font-weight: 600;
+}
+
+/* Native <dialog> modal scroll lock & discrete top-layer entry/exit transitions */
+dialog:modal {
+    overscroll-behavior: contain;
+    max-width: min(94dvw, 68rem);
+    max-height: 90dvh;
+    margin: auto;
+    padding: 0;
+    border-radius: 1.5rem;
+    border: 1px solid var(--border-subtle);
+    background-color: var(--surface-card);
+    color: var(--ink-primary);
+    box-shadow: 0 25px 70px rgba(2, 6, 23, 0.45);
+}
+
+dialog::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+    background: rgba(4, 8, 20, 0.72);
+    backdrop-filter: blur(8px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    dialog[open] {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        transition:
+            opacity 0.22s ease-out,
+            transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+            overlay 0.22s,
+            display 0.22s;
+        transition-behavior: allow-discrete;
+    }
+
+    @starting-style {
+        dialog[open] {
+            opacity: 0;
+            transform: translateY(12px) scale(0.98);
+        }
+    }
+}
+
+/* Form validation after interaction (:user-invalid / :user-valid + JS fallback) */
+.contact-control:is(:user-invalid, .user-invalid-fallback) {
+    border-color: #dc2626 !important;
+}
+
+.contact-control:is(:user-valid, .user-valid-fallback) {
+    border-color: #16a34a;
+}
+
+/* Subtle architectural grid background */
+.tech-grid-surface {
+    background-image:
+        linear-gradient(to right, rgba(37, 99, 235, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(37, 99, 235, 0.06) 1px, transparent 1px);
+    background-size: 44px 44px;
+}
+
+html.dark .tech-grid-surface {
+    background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
 }
