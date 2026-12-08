@@ -119,7 +119,7 @@ export function Footer() {
                         © {currentYear} {profileData.fullName}. Tous droits réservés.
                     </p>
                     <p className="font-mono">
-                        {profileData.location} · React, TypeScript &amp; Vite
+                        {profileData.location} (Tchad)· Spring Boot, Next.js, React, Laravel, PostgreSQL, &amp; Vite
                     </p>
                 </div>
             </div>
