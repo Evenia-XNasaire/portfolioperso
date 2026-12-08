@@ -43,3 +43,4 @@ export function useScrollSpy(sectionIds: string[], defaultId = 'accueil'): strin
 
     return activeId;
 }
+

@@ -24,28 +24,28 @@ export function AboutSection() {
                     {/* Visual Profile & Languages Card */}
                     <Reveal className="lg:col-span-5">
                         <div className="overflow-hidden rounded-3xl border border-slate-200/90 bg-slate-50/80 p-5 shadow-sm dark:border-slate-800 dark:bg-midnight-900/80">
-                            <div className="relative aspect-[4/3.6] overflow-hidden rounded-2xl bg-slate-200 dark:bg-midnight-800">
+                            <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-slate-200 dark:border-slate-800 dark:bg-midnight-800">
                                 <img
                                     src={profileData.portraitAbout}
-                                    alt="NASSARAMADJI Nasaire au travail dans un environnement d'ingénierie logicielle"
-                                    width={480}
-                                    height={432}
+                                    alt="NASSARAMADJI Nasaire à son bureau d'ingénierie et de pilotage de projets numériques"
+                                    width={1400}
+                                    height={933}
                                     loading="lazy"
-                                    className="h-full w-full object-cover object-top"
+                                    className="aspect-[3/2] w-full object-cover object-center"
                                 />
-                                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-midnight-950/70 via-transparent to-transparent" />
-                                <div className="absolute right-3 bottom-3 left-3 flex items-center justify-between rounded-xl border border-white/15 bg-midnight-950/80 px-3.5 py-2.5 text-white backdrop-blur-md">
-                                    <span className="flex items-center gap-2 text-xs font-semibold">
-                                        <Globe size={15} aria-hidden="true" className="text-sky-400" />
-                                        {profileData.location}
-                                    </span>
-                                    <span className="font-mono text-[11px] text-sky-300">
-                                        Université de Yaoundé I
-                                    </span>
-                                </div>
                             </div>
 
-                            <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 dark:border-slate-800 dark:bg-midnight-950/80">
+                                <span className="flex items-center gap-2 text-xs font-semibold text-slate-800 dark:text-slate-100">
+                                    <Globe size={15} aria-hidden="true" className="text-blue-600 dark:text-sky-400" />
+                                    {profileData.location}
+                                </span>
+                                <span className="font-mono text-[11px] font-medium text-blue-700 dark:text-sky-400">
+                                    Université de Yaoundé I
+                                </span>
+                            </div>
+
+                            <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
                                 {profileData.languages.map((lang) => (
                                     <div
                                         key={lang.name}
@@ -102,3 +102,4 @@ export function AboutSection() {
         </section>
     );
 }
+

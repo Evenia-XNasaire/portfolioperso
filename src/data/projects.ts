@@ -6,7 +6,10 @@ export const projectsData: ProjectItem[] = [
         title: 'Evenia Ticket',
         category: 'Plateforme de billetterie événementielle',
         period: '2023 – aujourd’hui',
-        contextBadge: 'Projet phare · Production & Évolution continue',
+        contextBadge: 'Production & Évolution continue',
+        roleBadge: 'Équipe de 2 · Avec mon tuteur technique',
+        teamSummary:
+            'Développé en binôme (équipe de 2) avec mon tuteur et encadrant technique.',
         tagline:
             'Écosystème de billetterie numérique pour concerts, événements sportifs et organisateurs avec validation par QR Code.',
         shortDescription:
@@ -14,7 +17,7 @@ export const projectsData: ProjectItem[] = [
         problemSolved:
             'La billetterie traditionnelle souffre de fraudes, de billets dupliqués, de files d’attente lentes à l’entrée et d’un manque de visibilité temps réel sur les ventes et la fréquentation pour les organisateurs.',
         personalContribution:
-            'Développeur principal de la plateforme. J’ai participé au pilotage du développement ainsi qu’à la conception, l’évolution et l’intégration des composantes frontend, backend et base de données (y compris les interfaces concerts, matchs et portail entreprise).',
+            'Développé à deux avec mon tuteur (celui qui me supervise et me contrôle). J’ai participé activement au pilotage du développement, à la conception, à l’évolution et à l’intégration des composantes frontend, backend et base de données.',
         architectureSummary:
             'Architecture modulaire découplée : backend API REST Laravel/PHP communiquant avec des frontends React spécialisés et une base PostgreSQL, conteneurisée sous Docker et déployée dans le cloud (AWS / Render).',
         architecturePoints: [
@@ -27,9 +30,9 @@ export const projectsData: ProjectItem[] = [
             'Création, publication et gestion complète d’événements (concerts, matchs sportifs, conférences).',
             'Génération de billets électroniques nominatifs avec QR Code de contrôle.',
             'Outil de contrôle et vérification des billets à l’entrée.',
-            'Tableau de bord organisateur : suivi des billets vendus, taux de remplissage et gestion du staff.',
+            'Tableau de bord organisateur : suivi des billets vendus, gestion des événements et du staff.',
             'Interface d’administration, gestion des organisateurs, utilisateurs et données.',
-            'Portail vitrine dédié Entreprise Evenia et déclinaisons par vertical (concerts, matchs).',
+            'Portail vitrine dédié Entreprise Evenia et déclinaisons par vertical.',
         ],
         inProgressFeatures: [
             'Finalisation, sécurisation et montée en charge des passerelles de paiement mobile Orange Money et MTN Mobile Money.',
@@ -45,47 +48,29 @@ export const projectsData: ProjectItem[] = [
             'AWS',
         ],
         liveUrl: 'https://evenia.arited.org',
-        githubUrl: 'https://github.com/Evenia-XNasaire/EveniaTickets',
-        featuredImage: '/assets/projects/evenia-featured.png',
+        githubUrl: 'https://github.com/Evenia-XNasaire',
+        featuredImage: '/assets/projects/evenia-concerts.png',
         featuredAlt:
-            'Interface d’accueil Evenia Ticket affichant le catalogue des événements à l’affiche et les filtres par catégorie',
+            'Interface Evenia Ticket affichant les événements à l’affiche et le filtrage par catégorie',
         accentColor: 'blue',
         gallery: [
             {
                 type: 'image',
-                src: '/assets/projects/evenia-featured.png',
+                src: '/assets/projects/evenia-concerts.png',
                 alt: 'Catalogue principal Evenia Ticket avec filtres par catégorie et fiches événements',
-                caption: 'Portail principal Evenia Ticket : découverte et filtrage des événements.',
+                caption: 'Portail principal Evenia Ticket : événements à l’affiche et filtres.',
             },
             {
                 type: 'image',
-                src: '/assets/projects/evenia-dashboard.png',
-                alt: 'Tableau de bord organisateur Evenia Ticket montrant billets vendus et accès rapides',
-                caption: 'Tableau de bord organisateur : pilotage des concerts, staff et statistiques.',
+                src: '/assets/projects/evenia-featured.png',
+                alt: 'Page d’accueil Evenia Ticket avec barre de recherche multi-critères',
+                caption: 'Accueil Evenia Ticket : recherche d’événements par titre, lieu et date.',
             },
             {
                 type: 'image',
                 src: '/assets/projects/evenia-analytics.png',
-                alt: 'Vue détaillée d’un match sur Evenia Ticket avec taux de remplissage et billets validés',
-                caption: 'Suivi opérationnel d’un événement : taux de remplissage et billetterie.',
-            },
-            {
-                type: 'image',
-                src: '/assets/projects/evenia-concerts.png',
-                alt: 'Interface concerts Evenia Ticket présentant les événements musicaux à venir',
-                caption: 'Verticale Concerts : présentation et réservation rapide des billets.',
-            },
-            {
-                type: 'image',
-                src: '/assets/projects/evenia-matches.png',
-                alt: 'Interface matchs sportifs Evenia Ticket',
-                caption: 'Verticale Sport & Matchs : interface adaptée aux événements sportifs.',
-            },
-            {
-                type: 'image',
-                src: '/assets/projects/evenia-enterprise.png',
-                alt: 'Portail Entreprise Evenia présentant l’écosystème organisateur',
-                caption: 'Portail Entreprise Evenia dédié aux partenaires et organisateurs.',
+                alt: 'Espace organisateur Evenia Ticket présentant la liste des événements créés',
+                caption: 'Hub Organisateur : suivi des événements publiés, tarifs et capacités.',
             },
         ],
     },
@@ -95,6 +80,9 @@ export const projectsData: ProjectItem[] = [
         category: 'Plateforme de gestion académique et administrative',
         period: '2025 – présent',
         contextBadge: 'Architecture multi-établissements · Web & Mobile',
+        roleBadge: 'Seul développeur · Cycle complet',
+        teamSummary:
+            'Seul développeur sur le projet : conception, modélisation, codification, déploiement et maintenance.',
         tagline:
             'Plateforme centralisée reliant fondateurs, direction, enseignants, élèves et parents autour de processus académiques unifiés.',
         shortDescription:
@@ -102,7 +90,7 @@ export const projectsData: ProjectItem[] = [
         problemSolved:
             'Dans de nombreux établissements, la gestion des inscriptions, des notes, des absences, des paiements et de la communication avec les familles reste fragmentée sur des outils disparates ou des supports papier.',
         personalContribution:
-            'Conception et développement de l’architecture centralisée : modélisation des domaines multi-établissements, développement des services backend REST en Spring Boot, intégration des interfaces web React et mobiles React Native, et déploiement Docker / AWS.',
+            'Seul développeur du projet : j’assure l’intégralité du cycle — conception fonctionnelle, modélisation des données, codification (backend Spring Boot, frontend React et mobile React Native), déploiement Docker/AWS et maintenance.',
         architectureSummary:
             'Backend centralisé Spring Boot (Java) exposant des API REST sécurisées pour plusieurs clients (portail web React, application mobile React Native et poste administratif), isolant les données par établissement tout en maintenant un socle évolutif.',
         architecturePoints: [
@@ -145,6 +133,12 @@ export const projectsData: ProjectItem[] = [
                 alt: 'Schéma interactif de synergie temps réel entre Fondateur, Direction, Enseignants, Élèves et Parents',
                 caption: 'Architecture de synergie temps réel entre les cinq acteurs d’un établissement.',
             },
+            {
+                type: 'image',
+                src: '/assets/projects/academia-signup.png',
+                alt: 'Interface d’inscription multi-rôles Academia Connect pour Fondateur d’école ou Parent d’élève',
+                caption: 'Création de compte et orientation selon le rôle (Fondateur ou Parent).',
+            },
         ],
         videoDemo: {
             src: '/assets/videos/academia-demo.mp4',
@@ -160,7 +154,10 @@ export const projectsData: ProjectItem[] = [
         title: 'MarUnas',
         category: 'Marketplace e-commerce',
         period: '2026 – aujourd’hui',
-        contextBadge: 'Projet entrepreneurial & technologique',
+        contextBadge: 'Projet personnel · Entrepreneuriat & Tech',
+        roleBadge: 'Projet personnel · Seul développeur',
+        teamSummary:
+            'Projet personnel conçu et réalisé en tant que développeur unique (conception, modélisation, codification, déploiement et maintenance).',
         tagline:
             'Environnement de commerce numérique multi-boutiques structuré pour digitaliser les activités des commerçants et simplifier le parcours acheteur.',
         shortDescription:
@@ -168,7 +165,7 @@ export const projectsData: ProjectItem[] = [
         problemSolved:
             'Les commerçants locaux manquent souvent d’un outil tout-en-un accessible leur permettant de structurer leur vitrine en ligne, suivre leurs stocks, gérer leurs équipes et encaisser en toute confiance.',
         personalContribution:
-            'Conception et développement de la plateforme marketplace : architecture backend Spring Boot (Java), API REST, interfaces acheteurs et console de gestion commerçant sous React et React Native, ainsi que le déploiement Docker et AWS.',
+            'Projet personnel dont je suis l’unique développeur : j’ai mené de bout en bout la conception produit, la modélisation des données commerciales, le développement backend Spring Boot (Java), les interfaces React / React Native, le déploiement Docker/AWS et la maintenance.',
         architectureSummary:
             'Plateforme orientée marketplace séparant la vitrine publique (recherche, boutiques partenaires, fiches produits, panier) d’une console de gestion commerçant (sous-boutiques, catalogue, commandes en ligne & POS, portefeuille et séquestre).',
         architecturePoints: [
@@ -206,36 +203,119 @@ export const projectsData: ProjectItem[] = [
             },
             {
                 type: 'image',
+                src: '/assets/projects/marunas-catalog.png',
+                alt: 'Grille de boutiques recommandées et sélection de produits sur MarUnas',
+                caption: 'Boutiques recommandées et sélections de produits.',
+            },
+            {
+                type: 'image',
+                src: '/assets/projects/marunas-console-notifications.png',
+                alt: 'Console de gestion commerçant MarUnas avec vue d’ensemble et notifications',
+                caption: 'Console de gestion commerçant : vue d’ensemble et notifications.',
+            },
+            {
+                type: 'image',
                 src: '/assets/projects/marunas-wallet.png',
                 alt: 'Console de gestion financière MarUnas montrant solde disponible, séquestre et revenus',
-                caption: 'Console commerçant : gestion financière, portefeuille et séquestre.',
+                caption: 'Portefeuille & Retraits : suivi du solde disponible et des fonds en séquestre.',
             },
             {
                 type: 'image',
                 src: '/assets/projects/marunas-overview.png',
-                alt: 'Tableau de bord général commerçant MarUnas pour commandes et stocks',
-                caption: 'Vue d’ensemble commerçant : commandes en ligne, POS, stocks et logistique.',
+                alt: 'Présentation du standard logiciel E-Commerce MarUnas',
+                caption: 'Infrastructure SaaS multi-tenant et gouvernance de la plateforme.',
             },
             {
                 type: 'image',
-                src: '/assets/projects/marunas-catalog.png',
-                alt: 'Grille de boutiques recommandées et sélection de produits sur MarUnas',
-                caption: 'Mise en avant des boutiques certifiées et sélections de produits.',
+                src: '/assets/projects/marunas-vision.png',
+                alt: 'Présentation de l’opportunité E-Commerce sur MarUnas',
+                caption: 'Analyse du marché et réponse aux défis structurels du e-commerce.',
             },
             {
                 type: 'image',
                 src: '/assets/projects/marunas-ecosystem.png',
-                alt: 'Présentation de l’infrastructure SaaS multi-tenant MarUnas',
-                caption: 'Positionnement technique et architecture SaaS de l’écosystème MarUnas.',
+                alt: 'Fenêtre d’accès à l’application mobile MarUnas sur Android et iOS',
+                caption: 'Déclinaison mobile Android & iOS de la plateforme MarUnas.',
+            },
+            {
+                type: 'image',
+                src: '/assets/projects/marunas-login.png',
+                alt: 'Écran de connexion sécurisée à l’espace utilisateur MarUnas',
+                caption: 'Écran d’authentification sécurisée (email et Google OAuth).',
+            },
+            {
+                type: 'image',
+                src: '/assets/projects/marunas-loading-skeleton.png',
+                alt: 'États de chargement squelettes pour le catalogue et les boutiques MarUnas',
+                caption: 'Optimisation UX : états de chargement squelettes des boutiques.',
+            },
+            {
+                type: 'image',
+                src: '/assets/projects/marunas-returns.png',
+                alt: 'Page politique de retour et garantie satisfaction MarUnas',
+                caption: 'Politique de retour et cadre de garantie acheteur.',
+            },
+            {
+                type: 'image',
+                src: '/assets/projects/marunas-legal.png',
+                alt: 'Page Mentions Légales et CGU de MarUnas',
+                caption: 'Mentions légales, conditions générales et conformité.',
+            },
+            {
+                type: 'image',
+                src: '/assets/projects/marunas-flyer-1.jpg',
+                alt: 'Support visuel MarUnas présentant le parcours en 5 étapes du commerçant',
+                caption: 'Support de présentation : parcours commerçant sur MarUnas.',
+            },
+            {
+                type: 'image',
+                src: '/assets/projects/marunas-flyer-2.jpg',
+                alt: 'Support visuel MarUnas sur la création de boutique en ligne',
+                caption: 'Support de présentation : création et personnalisation de boutique.',
+            },
+            {
+                type: 'image',
+                src: '/assets/projects/marunas-flyer-3.jpg',
+                alt: 'Support visuel MarUnas présentant l’écosystème e-commerce',
+                caption: 'Support de présentation : écosystème vendeurs, paiements et logistique.',
+            },
+            {
+                type: 'image',
+                src: '/assets/projects/marunas-flyer-4.jpg',
+                alt: 'Support visuel MarUnas destiné aux acheteurs',
+                caption: 'Support de présentation : expérience acheteur multi-boutiques.',
+            },
+            {
+                type: 'image',
+                src: '/assets/projects/marunas-flyer-5.jpg',
+                alt: 'Support visuel MarUnas dédié aux partenaires logistiques',
+                caption: 'Support de présentation : module partenaires logistiques.',
+            },
+            {
+                type: 'image',
+                src: '/assets/projects/marunas-flyer-6.jpg',
+                alt: 'Planche de présentation globale MarUnas',
+                caption: 'Planche récapitulative de l’écosystème MarUnas.',
             },
         ],
+        videoDemo: {
+            src: '/assets/videos/DemoMarUnas.webm',
+            mimeType: 'video/webm',
+            poster: '/assets/videos/marunas-poster.jpg',
+            title: 'Démonstration vidéo : Parcours complet MarUnas',
+            caption:
+                'Démonstration en conditions réelles de la marketplace, de la gestion de boutique et de la console commerçant MarUnas (chargement à la demande).',
+        },
     },
     {
         id: 'visionlab',
         title: 'VisionLab',
         category: "Application de traitement d'images",
         period: '2026',
-        contextBadge: 'Projet académique & expérimental · Université de Yaoundé I',
+        contextBadge: 'Contexte académique · Université de Yaoundé I',
+        roleBadge: 'Seul développeur · Cycle complet',
+        teamSummary:
+            'Seul développeur sur le projet : conception, modélisation, codification, déploiement web et maintenance.',
         tagline:
             'Laboratoire web interactif de traitement numérique d’images combinant manipulation matricielle en temps réel et expérimentation mathématique.',
         shortDescription:
@@ -243,7 +323,7 @@ export const projectsData: ProjectItem[] = [
         problemSolved:
             'Comprendre les transformations mathématiques d’images (histogrammes, convolution, Fourier, contours) est souvent difficile sans retour visuel immédiat. VisionLab rend ces concepts expérimentaux accessibles et interactifs.',
         personalContribution:
-            'Conception et développement complet de l’application web interactive sous React et Vite : mise en place du studio d’édition, structuration par chapitres algorithmiques, calculs d’histogrammes en temps réel et déploiement web.',
+            'Seul développeur du projet : j’ai pris en charge la conception de l’outil, la modélisation des pipelines algorithmiques, la codification complète sous React et Vite, le déploiement web et la maintenance.',
         architectureSummary:
             'Application web monopage ultra-réactive bâtie avec React et Vite. L’architecture est organisée par chapitres scientifiques indépendants opérant directement sur les buffers de pixels et les histogrammes côté client.',
         architecturePoints: [
@@ -289,4 +369,3 @@ export const projectsData: ProjectItem[] = [
         },
     },
 ];
-

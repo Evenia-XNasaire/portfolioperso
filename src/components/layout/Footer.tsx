@@ -11,9 +11,14 @@ export function Footer() {
                 <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
                     <div className="md:col-span-5">
                         <div className="flex items-center gap-3">
-                            <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-midnight-800 via-blue-700 to-sky-500 font-display text-sm font-extrabold text-white">
-                                {profileData.brandMonogram}
-                            </span>
+                            <img
+                                src={profileData.portraitAvatar}
+                                alt="NASSARAMADJI Nasaire"
+                                width={40}
+                                height={40}
+                                loading="lazy"
+                                className="h-10 w-10 rounded-xl object-cover object-center ring-2 ring-blue-600/30 dark:ring-sky-400/40"
+                            />
                             <div>
                                 <p className="font-display text-base font-bold text-slate-900 dark:text-white">
                                     {profileData.fullName}
@@ -121,3 +126,4 @@ export function Footer() {
         </footer>
     );
 }
+

@@ -59,6 +59,7 @@ export const profileData = {
     },
     portraitHero: '/assets/portrait-hero.jpg',
     portraitAbout: '/assets/portrait-about.jpg',
+    portraitAvatar: '/assets/portrait-avatar.jpg',
     footerTagline: 'Conçu avec passion pour transformer les idées en solutions numériques.',
 } as const;
 

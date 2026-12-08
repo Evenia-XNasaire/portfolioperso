@@ -18,6 +18,7 @@ import type { ArchitectureArtifact, ProjectItem } from '../../types/portfolio';
 import { SectionHeader } from '../ui/SectionHeader';
 import { Reveal } from '../ui/Reveal';
 import { TechBadge } from '../ui/TechBadge';
+import { ProjectCarousel } from '../ui/ProjectCarousel';
 
 interface ProjectsSectionProps {
     onSelectProject: (project: ProjectItem) => void;
@@ -38,7 +39,6 @@ export function ProjectsSection({
 }: ProjectsSectionProps) {
     const [activeFilter, setActiveFilter] = useState('all');
     const [diagramKind, setDiagramKind] = useState<'ALL' | 'UML' | 'BPMN'>('ALL');
-    const [featuredPreviewIdx, setFeaturedPreviewIdx] = useState(0);
 
     const visibleProjects =
         activeFilter === 'all'
@@ -47,16 +47,14 @@ export function ProjectsSection({
 
     const featuredProject =
         activeFilter === 'all' ? projectsData[0] : visibleProjects[0];
-    const gridProjects =
-        activeFilter === 'all' ? projectsData.slice(1) : [];
+    const gridProjects = activeFilter === 'all' ? projectsData.slice(1) : [];
 
+    const umlCount = architectureArtifacts.filter((a) => a.kind === 'UML').length;
+    const bpmnCount = architectureArtifacts.filter((a) => a.kind === 'BPMN').length;
     const filteredDiagrams =
         diagramKind === 'ALL'
             ? architectureArtifacts
             : architectureArtifacts.filter((item) => item.kind === diagramKind);
-
-    const activeEveniaPreview =
-        featuredProject?.gallery[featuredPreviewIdx] ?? featuredProject?.gallery[0];
 
     return (
         <section
@@ -86,10 +84,7 @@ export function ProjectsSection({
                                 type="button"
                                 role="tab"
                                 aria-selected={selected}
-                                onClick={() => {
-                                    setActiveFilter(filter.id);
-                                    setFeaturedPreviewIdx(0);
-                                }}
+                                onClick={() => setActiveFilter(filter.id)}
                                 className={`min-h-[44px] rounded-xl border px-4 py-2 text-sm font-semibold transition-all ${
                                     selected
                                         ? 'border-blue-600 bg-blue-600 text-white shadow-sm dark:border-sky-400 dark:bg-sky-500 dark:text-midnight-950'
@@ -107,9 +102,9 @@ export function ProjectsSection({
                     <Reveal className="mb-10">
                         <article className="group overflow-hidden rounded-[2rem] border border-slate-200/90 bg-white shadow-lg shadow-slate-900/5 transition-all hover:border-blue-500/40 dark:border-slate-800 dark:bg-midnight-900/90 dark:shadow-black/40 dark:hover:border-sky-400/40">
                             <div className="grid grid-cols-1 lg:grid-cols-12">
-                                {/* Interactive Screenshot Preview Column */}
+                                {/* Animated Auto-Advancing Screenshot Showcase Column */}
                                 <div className="flex flex-col justify-between bg-slate-100 p-5 sm:p-7 lg:col-span-7 dark:bg-midnight-950/80">
-                                    <div className="relative overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-md dark:border-slate-800 dark:bg-midnight-900">
+                                    <div className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-md dark:border-slate-800 dark:bg-midnight-900">
                                         <div className="flex items-center justify-between border-b border-slate-200/80 bg-slate-50 px-4 py-2.5 dark:border-slate-800 dark:bg-midnight-950">
                                             <div className="flex items-center gap-1.5" aria-hidden="true">
                                                 <span className="h-2.5 w-2.5 rounded-full bg-slate-300 dark:bg-slate-700" />
@@ -120,63 +115,30 @@ export function ProjectsSection({
                                                 {featuredProject.liveUrl.replace(/^https?:\/\//, '')}
                                             </span>
                                             <span className="rounded-md bg-blue-600/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-blue-700 dark:bg-sky-500/15 dark:text-sky-300">
-                                                Capture réelle
+                                                Captures réelles
                                             </span>
                                         </div>
 
-                                        <div className="aspect-[16/10] overflow-hidden bg-slate-200 dark:bg-midnight-800">
-                                            <img
-                                                src={
-                                                    activeEveniaPreview?.src ??
-                                                    featuredProject.featuredImage
-                                                }
-                                                alt={
-                                                    activeEveniaPreview?.alt ??
-                                                    featuredProject.featuredAlt
-                                                }
-                                                width={960}
-                                                height={600}
-                                                loading="lazy"
-                                                className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
-                                            />
-                                        </div>
+                                        <ProjectCarousel
+                                            slides={featuredProject.gallery}
+                                            projectTitle={featuredProject.title}
+                                            aspectClassName="aspect-[16/10]"
+                                            intervalMs={4200}
+                                            showThumbnails
+                                            onOpenDetails={() => onSelectProject(featuredProject)}
+                                        />
                                     </div>
 
-                                    {/* Real Multi-View Thumbnail Switcher */}
-                                    {featuredProject.gallery.length > 1 && (
-                                        <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-                                            <div className="flex flex-wrap gap-2">
-                                                {featuredProject.gallery.slice(0, 4).map((item, idx) => (
-                                                    <button
-                                                        key={item.src}
-                                                        type="button"
-                                                        onClick={() => setFeaturedPreviewIdx(idx)}
-                                                        aria-label={`Aperçu ${idx + 1} de ${featuredProject.title}`}
-                                                        className={`h-12 w-20 overflow-hidden rounded-lg border-2 transition-all ${
-                                                            featuredPreviewIdx === idx
-                                                                ? 'border-blue-600 ring-2 ring-blue-500/25 dark:border-sky-400 dark:ring-sky-400/25'
-                                                                : 'border-slate-200 opacity-75 hover:opacity-100 dark:border-slate-800'
-                                                        }`}
-                                                    >
-                                                        <img
-                                                            src={item.src}
-                                                            alt=""
-                                                            loading="lazy"
-                                                            className="h-full w-full object-cover object-top"
-                                                        />
-                                                    </button>
-                                                ))}
-                                            </div>
-                                            {featuredProject.videoDemo && (
-                                                <button
-                                                    type="button"
-                                                    onClick={() => onSelectProject(featuredProject)}
-                                                    className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-blue-500/30 bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700 hover:bg-blue-100 dark:border-sky-400/30 dark:bg-sky-500/10 dark:text-sky-300"
-                                                >
-                                                    <PlayCircle size={14} aria-hidden="true" />
-                                                    <span>Démo vidéo disponible</span>
-                                                </button>
-                                            )}
+                                    {featuredProject.videoDemo && (
+                                        <div className="mt-4 flex justify-end">
+                                            <button
+                                                type="button"
+                                                onClick={() => onSelectProject(featuredProject)}
+                                                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-blue-500/30 bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700 hover:bg-blue-100 dark:border-sky-400/30 dark:bg-sky-500/10 dark:text-sky-300"
+                                            >
+                                                <PlayCircle size={14} aria-hidden="true" />
+                                                <span>Démo vidéo disponible</span>
+                                            </button>
                                         </div>
                                     )}
                                 </div>
@@ -185,9 +147,14 @@ export function ProjectsSection({
                                 <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-5">
                                     <div>
                                         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                                            <span className="rounded-full bg-blue-600/10 px-3 py-1 font-mono text-xs font-semibold text-blue-700 dark:bg-sky-500/15 dark:text-sky-300">
-                                                {featuredProject.category}
-                                            </span>
+                                            <div className="flex flex-wrap items-center gap-2">
+                                                <span className="rounded-full bg-blue-600/10 px-3 py-1 font-mono text-xs font-semibold text-blue-700 dark:bg-sky-500/15 dark:text-sky-300">
+                                                    {featuredProject.category}
+                                                </span>
+                                                <span className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 font-mono text-[11px] font-semibold text-slate-700 dark:border-slate-700 dark:bg-midnight-950 dark:text-slate-200">
+                                                    {featuredProject.roleBadge}
+                                                </span>
+                                            </div>
                                             <span className="font-mono text-xs text-slate-500 dark:text-slate-400">
                                                 {featuredProject.period}
                                             </span>
@@ -203,7 +170,7 @@ export function ProjectsSection({
                                         <div className="mt-5 space-y-3 rounded-2xl border border-slate-200/80 bg-slate-50/80 p-4 dark:border-slate-800 dark:bg-midnight-950/60">
                                             <div>
                                                 <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-blue-700 dark:text-sky-400">
-                                                    Problème &amp; Contribution
+                                                    Rôle &amp; Contribution
                                                 </p>
                                                 <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
                                                     {featuredProject.personalContribution}
@@ -295,7 +262,6 @@ export function ProjectsSection({
                 {gridProjects.length > 0 && (
                     <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-12">
                         {gridProjects.map((project, idx) => {
-                            // Asymmetric grid spans on desktop: 7 cols + 5 cols + 12 cols split or 6+6+12
                             const colSpanClass =
                                 idx === 0
                                     ? 'lg:col-span-6'
@@ -311,39 +277,36 @@ export function ProjectsSection({
                                             isWideBottom ? 'lg:grid lg:grid-cols-12' : ''
                                         }`}
                                     >
-                                        {/* Preview Header */}
+                                        {/* Animated Auto-Advancing Media Column */}
                                         <div
-                                            className={`relative overflow-hidden bg-slate-100 dark:bg-midnight-950 ${
-                                                isWideBottom
-                                                    ? 'lg:col-span-6 lg:min-h-[22rem]'
-                                                    : 'aspect-[16/10]'
+                                            className={`flex flex-col justify-between bg-slate-100 dark:bg-midnight-950 ${
+                                                isWideBottom ? 'lg:col-span-6' : ''
                                             }`}
                                         >
-                                            <img
-                                                src={project.featuredImage}
-                                                alt={project.featuredAlt}
-                                                width={800}
-                                                height={500}
-                                                loading="lazy"
-                                                className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                                            <ProjectCarousel
+                                                slides={project.gallery}
+                                                projectTitle={project.title}
+                                                aspectClassName={
+                                                    isWideBottom
+                                                        ? 'aspect-[16/10] lg:flex-1'
+                                                        : 'aspect-[16/10]'
+                                                }
+                                                intervalMs={3800 + idx * 400}
+                                                staggerDelayMs={(idx + 1) * 900}
+                                                onOpenDetails={() => onSelectProject(project)}
                                             />
-                                            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-midnight-950/65 via-transparent to-transparent" />
-
-                                            <div className="absolute top-4 left-4 flex flex-wrap gap-2">
-                                                <span className="rounded-full border border-white/20 bg-midnight-950/80 px-3 py-1 font-mono text-[11px] font-semibold text-white backdrop-blur-md">
-                                                    {project.category}
-                                                </span>
-                                            </div>
 
                                             {project.videoDemo && (
-                                                <button
-                                                    type="button"
-                                                    onClick={() => onSelectProject(project)}
-                                                    className="absolute right-4 bottom-4 inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-white/25 bg-midnight-950/85 px-3.5 py-1.5 text-xs font-semibold text-sky-300 backdrop-blur-md transition-colors hover:bg-blue-600 hover:text-white"
-                                                >
-                                                    <PlayCircle size={15} aria-hidden="true" />
-                                                    <span>Voir la démo vidéo</span>
-                                                </button>
+                                                <div className="flex justify-end border-t border-slate-200/70 bg-white px-4 py-2 dark:border-slate-800 dark:bg-midnight-900">
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => onSelectProject(project)}
+                                                        className="inline-flex min-h-[34px] items-center gap-1.5 text-xs font-semibold text-blue-700 hover:underline dark:text-sky-400"
+                                                    >
+                                                        <PlayCircle size={14} aria-hidden="true" />
+                                                        <span>Voir la démo vidéo</span>
+                                                    </button>
+                                                </div>
                                             )}
                                         </div>
 
@@ -354,10 +317,15 @@ export function ProjectsSection({
                                             }`}
                                         >
                                             <div>
-                                                <div className="mb-2 flex items-center justify-between gap-2">
-                                                    <span className="text-xs font-semibold text-blue-700 dark:text-sky-400">
-                                                        {project.contextBadge}
-                                                    </span>
+                                                <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+                                                    <div className="flex flex-wrap items-center gap-2">
+                                                        <span className="rounded-full bg-blue-600/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-blue-700 dark:bg-sky-500/15 dark:text-sky-300">
+                                                            {project.category}
+                                                        </span>
+                                                        <span className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-slate-700 dark:border-slate-700 dark:bg-midnight-950 dark:text-slate-200">
+                                                            {project.roleBadge}
+                                                        </span>
+                                                    </div>
                                                     <span className="font-mono text-xs text-slate-500 dark:text-slate-400">
                                                         {project.period}
                                                     </span>
@@ -379,7 +347,7 @@ export function ProjectsSection({
                                                     </p>
                                                     <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
                                                         <strong className="font-semibold text-slate-900 dark:text-white">
-                                                            Apport :
+                                                            Rôle :
                                                         </strong>{' '}
                                                         {project.personalContribution}
                                                     </p>
@@ -438,7 +406,7 @@ export function ProjectsSection({
                     </div>
                 )}
 
-                {/* Software Architecture & Modeling Gallery (UML & BPMN) */}
+                {/* Software Architecture & Modeling Gallery (ALL 8 UML & ALL 11 BPMN) */}
                 <Reveal className="mt-20">
                     <div className="rounded-[2rem] border border-slate-200/90 bg-white p-6 shadow-sm sm:p-9 dark:border-slate-800 dark:bg-midnight-900/75">
                         <div className="mb-8 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
@@ -451,23 +419,29 @@ export function ProjectsSection({
                                     Modélisation d’architecture (UML &amp; BPMN 2.0)
                                 </h3>
                                 <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                                    Au-delà du code, je formalise les systèmes complexes avant et pendant l’implémentation : architecture en composants, patrons GoF, automates à états finis et workflows métiers BPMN (exemple issu de la conception du système CIVICA).
+                                    Au-delà du code, je formalise les systèmes complexes avant et pendant l’implémentation : architecture en composants, patrons GoF, automates à états finis et workflows métiers BPMN ({umlCount} diagrammes UML et {bpmnCount} processus BPMN issus de la conception du système CIVICA).
                                 </p>
                             </div>
 
                             <div className="flex flex-wrap gap-2" role="group" aria-label="Filtrer les diagrammes">
-                                {(['ALL', 'UML', 'BPMN'] as const).map((kind) => (
+                                {(
+                                    [
+                                        { id: 'ALL', label: `Tous (${architectureArtifacts.length})` },
+                                        { id: 'UML', label: `UML (${umlCount})` },
+                                        { id: 'BPMN', label: `BPMN (${bpmnCount})` },
+                                    ] as const
+                                ).map((tab) => (
                                     <button
-                                        key={kind}
+                                        key={tab.id}
                                         type="button"
-                                        onClick={() => setDiagramKind(kind)}
+                                        onClick={() => setDiagramKind(tab.id)}
                                         className={`min-h-[40px] rounded-xl border px-3.5 py-1.5 font-mono text-xs font-semibold transition-colors ${
-                                            diagramKind === kind
+                                            diagramKind === tab.id
                                                 ? 'border-blue-600 bg-blue-600 text-white dark:border-sky-400 dark:bg-sky-500 dark:text-midnight-950'
                                                 : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-blue-400 dark:border-slate-700 dark:bg-midnight-950 dark:text-slate-300'
                                         }`}
                                     >
-                                        {kind === 'ALL' ? 'Tous' : kind}
+                                        {tab.label}
                                     </button>
                                 ))}
                             </div>

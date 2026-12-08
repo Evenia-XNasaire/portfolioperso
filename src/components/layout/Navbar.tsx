@@ -49,20 +49,24 @@ export function Navbar({ activeSection, isDark, onToggleTheme }: NavbarProps) {
 
     return (
         <>
-            <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-offwhite/85 backdrop-blur-xl transition-colors dark:border-slate-800/80 dark:bg-midnight-950/85">
+            <header className="sticky top-0 z-40 border-b border-slate-200/90 bg-white/95 shadow-sm shadow-slate-900/[0.03] backdrop-blur-xl transition-colors dark:border-slate-800/80 dark:bg-midnight-950/90 dark:shadow-none">
                 <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
                     <a
                         href="#accueil"
-                        className="group inline-flex min-h-[44px] items-center gap-3 rounded-xl pr-2 text-slate-900 dark:text-slate-50"
+                        className="group inline-flex min-h-[44px] items-center gap-3 rounded-xl pr-2 text-slate-950 dark:text-slate-50"
                     >
-                        <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-midnight-800 via-blue-700 to-sky-500 font-display text-sm font-extrabold tracking-tight text-white shadow-md shadow-blue-600/20">
-                            {profileData.brandMonogram}
-                        </span>
+                        <img
+                            src={profileData.portraitAvatar}
+                            alt="NASSARAMADJI Nasaire"
+                            width={40}
+                            height={40}
+                            className="h-10 w-10 rounded-xl object-cover object-center ring-2 ring-blue-600/35 shadow-sm transition-transform group-hover:scale-105 dark:ring-sky-400/45"
+                        />
                         <span className="flex flex-col leading-tight">
-                            <span className="font-display text-sm font-bold tracking-tight sm:text-base">
+                            <span className="font-display text-sm font-bold tracking-tight text-slate-950 sm:text-base dark:text-slate-50">
                                 NASSARAMADJI
                             </span>
-                            <span className="font-mono text-[11px] font-medium text-blue-700 dark:text-sky-400">
+                            <span className="font-mono text-[11px] font-semibold text-blue-700 dark:text-sky-400">
                                 Nasaire · Dev &amp; Data
                             </span>
                         </span>
@@ -70,7 +74,7 @@ export function Navbar({ activeSection, isDark, onToggleTheme }: NavbarProps) {
 
                     <nav
                         aria-label="Navigation principale"
-                        className="scrollspy-nav hidden items-center gap-1 rounded-2xl border border-slate-200/90 bg-white/80 p-1.5 shadow-sm lg:flex dark:border-slate-800 dark:bg-midnight-900/80"
+                        className="scrollspy-nav hidden items-center gap-1 rounded-2xl border border-slate-200 bg-slate-100/90 p-1.5 shadow-sm lg:flex dark:border-slate-800 dark:bg-midnight-900/90"
                     >
                         {navItems.map((item) => {
                             const isActive = activeSection === item.id;
@@ -79,10 +83,10 @@ export function Navbar({ activeSection, isDark, onToggleTheme }: NavbarProps) {
                                     key={item.id}
                                     href={`#${item.id}`}
                                     aria-current={isActive ? 'true' : undefined}
-                                    className={`scrollspy-link relative rounded-xl px-3.5 py-2 text-sm font-medium transition-all ${
+                                    className={`scrollspy-link relative rounded-xl px-3.5 py-2 text-sm font-semibold transition-all ${
                                         isActive
-                                            ? 'nav-active-pill bg-blue-600 text-white shadow-sm shadow-blue-600/25 dark:bg-sky-500/20 dark:text-sky-300 dark:ring-1 dark:ring-sky-400/40'
-                                            : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-midnight-800 dark:hover:text-white'
+                                            ? 'nav-active-pill bg-blue-700 text-white shadow-sm shadow-blue-700/25 dark:bg-sky-500/20 dark:text-sky-300 dark:ring-1 dark:ring-sky-400/40'
+                                            : 'text-slate-800 hover:bg-white hover:text-blue-700 hover:shadow-sm dark:text-slate-200 dark:hover:bg-midnight-800 dark:hover:text-white dark:hover:shadow-none'
                                     }`}
                                 >
                                     {item.label}
@@ -95,7 +99,7 @@ export function Navbar({ activeSection, isDark, onToggleTheme }: NavbarProps) {
                         <a
                             href={profileData.cv.url}
                             download={profileData.cv.fileName}
-                            className="hidden min-h-[44px] items-center gap-2 rounded-xl border border-blue-600/25 bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-sm shadow-blue-600/20 transition-all hover:bg-blue-700 sm:inline-flex dark:border-sky-400/30 dark:bg-sky-500 dark:text-midnight-950 dark:hover:bg-sky-400"
+                            className="hidden min-h-[44px] items-center gap-2 rounded-xl border border-blue-700/25 bg-blue-700 px-4 py-2 text-sm font-semibold text-white shadow-sm shadow-blue-700/20 transition-all hover:bg-blue-800 sm:inline-flex dark:border-sky-400/30 dark:bg-sky-500 dark:text-midnight-950 dark:hover:bg-sky-400"
                         >
                             <Download size={16} aria-hidden="true" />
                             <span>CV PDF</span>
@@ -109,7 +113,7 @@ export function Navbar({ activeSection, isDark, onToggleTheme }: NavbarProps) {
                             aria-label="Ouvrir le menu de navigation"
                             aria-expanded={drawerOpen}
                             aria-controls="mobile-navigation-drawer"
-                            className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200/90 bg-white/90 text-slate-800 shadow-sm transition-colors hover:bg-slate-100 lg:hidden dark:border-slate-700/80 dark:bg-midnight-800/90 dark:text-slate-100 dark:hover:bg-midnight-700"
+                            className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-300 bg-white text-slate-900 shadow-sm transition-colors hover:bg-slate-100 lg:hidden dark:border-slate-700/80 dark:bg-midnight-800/90 dark:text-slate-100 dark:hover:bg-midnight-700"
                         >
                             <Menu size={20} aria-hidden="true" />
                         </button>
@@ -154,8 +158,8 @@ export function Navbar({ activeSection, isDark, onToggleTheme }: NavbarProps) {
                                                 aria-current={isActive ? 'true' : undefined}
                                                 className={`flex min-h-[48px] items-center justify-between rounded-xl px-4 py-3 text-base font-semibold transition-colors ${
                                                     isActive
-                                                        ? 'bg-blue-600 text-white dark:bg-sky-500/20 dark:text-sky-300 dark:ring-1 dark:ring-sky-400/40'
-                                                        : 'text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-midnight-800'
+                                                        ? 'bg-blue-700 text-white dark:bg-sky-500/20 dark:text-sky-300 dark:ring-1 dark:ring-sky-400/40'
+                                                        : 'text-slate-800 hover:bg-slate-100 hover:text-blue-700 dark:text-slate-200 dark:hover:bg-midnight-800 dark:hover:text-white'
                                                 }`}
                                             >
                                                 <span>{item.label}</span>
@@ -192,3 +196,4 @@ export function Navbar({ activeSection, isDark, onToggleTheme }: NavbarProps) {
         </>
     );
 }
+

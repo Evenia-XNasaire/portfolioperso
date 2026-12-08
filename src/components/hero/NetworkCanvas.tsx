@@ -307,3 +307,4 @@ export function NetworkCanvas({ isDark }: NetworkCanvasProps) {
         />
     );
 }
+

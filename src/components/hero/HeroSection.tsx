@@ -23,29 +23,21 @@ export function HeroSection({ isDark }: HeroSectionProps) {
         <section
             id="accueil"
             tabIndex={-1}
-            className="relative overflow-hidden border-b border-slate-200/80 bg-gradient-to-b from-offwhite via-slate-50 to-slate-100/80 pt-10 pb-20 sm:pt-16 sm:pb-28 lg:min-h-[calc(100dvh-4.5rem)] lg:py-20 dark:border-slate-800/80 dark:from-midnight-950 dark:via-midnight-900 dark:to-midnight-950"
+            className="relative overflow-hidden border-b border-slate-200/80 bg-offwhite pt-10 pb-20 sm:pt-16 sm:pb-28 lg:min-h-[calc(100dvh-4.5rem)] lg:py-20 dark:border-slate-800/80 dark:bg-midnight-950"
         >
-            {/* Subtle architectural grid & ambient glow */}
+            {/* Subtle architectural grid */}
             <div
                 aria-hidden="true"
-                className="tech-grid-surface pointer-events-none absolute inset-0 opacity-70"
-            />
-            <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -top-24 left-1/4 h-96 w-96 rounded-full bg-blue-500/10 blur-3xl dark:bg-blue-600/15"
-            />
-            <div
-                aria-hidden="true"
-                className="pointer-events-none absolute right-10 bottom-0 h-80 w-80 rounded-full bg-sky-400/10 blur-3xl dark:bg-sky-500/15"
+                className="tech-grid-surface pointer-events-none absolute inset-0 opacity-60 dark:opacity-50"
             />
 
             {/* Interactive 3D Distributed System / Particle Network Canvas */}
             <NetworkCanvas isDark={isDark} />
 
-            {/* Protective backdrop gradient behind left text column for optimal legibility */}
+            {/* Even radial vignette so dark mode stays balanced left-to-right */}
             <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-r from-offwhite/90 via-offwhite/70 to-transparent lg:w-3/4 dark:from-midnight-950/92 dark:via-midnight-950/75 dark:to-transparent"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-b from-offwhite/45 via-transparent to-offwhite/75 dark:from-midnight-950/35 dark:via-transparent dark:to-midnight-950/60"
             />
 
             <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
@@ -181,16 +173,16 @@ export function HeroSection({ isDark }: HeroSectionProps) {
                             className="absolute -inset-3 rounded-[2rem] bg-gradient-to-tr from-blue-600/20 via-sky-400/10 to-indigo-500/20 blur-xl"
                         />
 
-                        <div className="relative overflow-hidden rounded-3xl border border-slate-200/90 bg-white/90 p-4 shadow-2xl shadow-slate-900/10 backdrop-blur-md dark:border-slate-700/70 dark:bg-midnight-900/90 dark:shadow-black/40">
-                            <div className="relative aspect-[4/4.3] overflow-hidden rounded-2xl bg-slate-200 dark:bg-midnight-800">
+                        <div className="relative overflow-hidden rounded-3xl border border-slate-200/90 bg-white/95 p-4 shadow-2xl shadow-slate-900/10 backdrop-blur-md dark:border-slate-700/70 dark:bg-midnight-900/90 dark:shadow-black/40">
+                            <div className="relative aspect-[6/7] overflow-hidden rounded-2xl bg-slate-200 dark:bg-midnight-800">
                                 <img
                                     src={profileData.portraitHero}
                                     alt="Portrait de NASSARAMADJI Nasaire, développeur Full-Stack et étudiant en Master 1 Data Science"
-                                    width={520}
-                                    height={560}
+                                    width={720}
+                                    height={840}
                                     fetchPriority="high"
                                     loading="eager"
-                                    className="h-full w-full object-cover object-top"
+                                    className="h-full w-full object-cover object-center"
                                 />
                                 <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-midnight-950/85 via-midnight-950/35 to-transparent" />
                                 <div className="absolute right-3 bottom-3 left-3 flex items-center justify-between gap-2 rounded-xl border border-white/15 bg-midnight-950/75 px-3.5 py-2.5 text-white backdrop-blur-md">
@@ -235,3 +227,4 @@ export function HeroSection({ isDark }: HeroSectionProps) {
         </section>
     );
 }
+

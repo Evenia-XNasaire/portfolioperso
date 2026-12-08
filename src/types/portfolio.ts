@@ -27,6 +27,8 @@ export interface ProjectItem {
     featuredImage: string;
     featuredAlt: string;
     accentColor: 'blue' | 'cyan' | 'emerald' | 'indigo';
+    roleBadge: string;
+    teamSummary: string;
     gallery: ProjectMedia[];
     videoDemo?: {
         src: string;

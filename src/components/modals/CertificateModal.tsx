@@ -32,11 +32,11 @@ export function CertificateModal({ imageSrc, onClose }: CertificateModalProps) {
             aria-labelledby="certificate-modal-title"
             onClick={handleBackdropClick}
             onClose={onClose}
-            className="w-full max-w-4xl overflow-hidden bg-white text-slate-900 dark:bg-midnight-900 dark:text-slate-100"
+            className="w-[min(94dvw,64rem)] overflow-hidden bg-white text-slate-900 dark:bg-midnight-900 dark:text-slate-100"
         >
             {imageSrc && (
-                <div className="flex max-h-[88dvh] flex-col">
-                    <div className="flex items-center justify-between gap-4 border-b border-slate-200 px-6 py-4 dark:border-slate-800">
+                <div className="flex h-[min(90dvh,54rem)] flex-col">
+                    <div className="flex shrink-0 items-center justify-between gap-4 border-b border-slate-200 px-6 py-4 dark:border-slate-800">
                         <h1
                             id="certificate-modal-title"
                             className="font-display text-lg font-bold text-slate-900 dark:text-white"
@@ -53,11 +53,11 @@ export function CertificateModal({ imageSrc, onClose }: CertificateModalProps) {
                             <X size={20} aria-hidden="true" />
                         </button>
                     </div>
-                    <div className="overflow-auto bg-slate-100 p-4 sm:p-6 dark:bg-midnight-950">
+                    <div className="min-h-0 flex-1 overflow-auto bg-slate-100 p-4 sm:p-6 dark:bg-midnight-950">
                         <img
                             src={imageSrc}
                             alt="Attestation de stage ARITeD délivrée à NASSARAMADJI Nasaire pour le projet Evenia"
-                            className="mx-auto max-h-[70dvh] w-auto rounded-xl border border-slate-200 shadow-lg dark:border-slate-800"
+                            className="mx-auto max-h-full w-auto rounded-xl border border-slate-200 object-contain shadow-lg dark:border-slate-800"
                         />
                     </div>
                 </div>
@@ -65,3 +65,4 @@ export function CertificateModal({ imageSrc, onClose }: CertificateModalProps) {
         </dialog>
     );
 }
+

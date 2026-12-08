@@ -72,7 +72,7 @@ export function SkillsSection() {
                                 }`}
                             >
                                 <span className="mr-1.5 font-mono text-xs opacity-75">
-                                    {category.code}.
+                                    {category.code}.{' '}
                                 </span>
                                 {category.title}
                             </button>
@@ -135,3 +135,4 @@ export function SkillsSection() {
         </section>
     );
 }
+

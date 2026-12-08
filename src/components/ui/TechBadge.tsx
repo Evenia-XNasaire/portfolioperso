@@ -19,3 +19,4 @@ export function TechBadge({ label, variant = 'default' }: TechBadgeProps) {
         </span>
     );
 }
+

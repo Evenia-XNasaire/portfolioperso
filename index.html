@@ -10,7 +10,7 @@
       var stored = null;
       try {
         stored = localStorage.getItem('color-scheme');
-      } catch (e) {}
+      } catch (e) { }
       var meta = document.querySelector('meta[name="color-scheme"]');
       if (meta && (stored === 'light' || stored === 'dark')) {
         meta.setAttribute('content', stored);
@@ -18,38 +18,43 @@
       var prefersDark = false;
       try {
         prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-      } catch (e) {}
+      } catch (e) { }
       var resolved = stored === 'dark' || stored === 'light' ? stored : (prefersDark ? 'dark' : 'light');
       document.documentElement.classList.toggle('dark', resolved === 'dark');
     })();
   </script>
 
   <title>NASSARAMADJI Nasaire | Full-Stack Developer, DevOps &amp; Data Science</title>
-  <meta name="description" content="Portfolio de NASSARAMADJI Nasaire, développeur Full-Stack Web &amp; Mobile, DevOps et étudiant en Master 1 Data Science à l'Université de Yaoundé I (Cameroun). Découvrez Evenia Ticket, Academia Connect, MarUnas et VisionLab." />
+  <meta name="description"
+    content="Portfolio de NASSARAMADJI Nasaire, développeur Full-Stack Web &amp; Mobile, DevOps et étudiant en Master 1 Data Science à l'Université de Yaoundé I (Cameroun). Découvrez Evenia Ticket, Academia Connect, MarUnas et VisionLab." />
   <meta name="author" content="NASSARAMADJI Nasaire" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://portfolioperso-2opi.onrender.com/" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
   <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="fr_FR" />
   <meta property="og:site_name" content="Portfolio — NASSARAMADJI Nasaire" />
   <meta property="og:title" content="NASSARAMADJI Nasaire | Full-Stack Developer, DevOps &amp; Data Science" />
-  <meta property="og:description" content="Conception, développement et déploiement de solutions numériques complètes : Evenia Ticket, Academia Connect, MarUnas, VisionLab." />
+  <meta property="og:description"
+    content="Conception, développement et déploiement de solutions numériques complètes : Evenia Ticket, Academia Connect, MarUnas, VisionLab." />
   <meta property="og:url" content="https://portfolioperso-2opi.onrender.com/" />
   <meta property="og:image" content="https://portfolioperso-2opi.onrender.com/assets/projects/evenia-featured.png" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="NASSARAMADJI Nasaire | Full-Stack Developer, DevOps &amp; Data Science" />
-  <meta name="twitter:description" content="Développeur Full-Stack Web &amp; Mobile, ingénierie logicielle, DevOps et Data Science — Yaoundé, Cameroun." />
+  <meta name="twitter:description"
+    content="Développeur Full-Stack Web &amp; Mobile, ingénierie logicielle, DevOps et Data Science — Yaoundé, Cameroun." />
   <meta name="twitter:image" content="https://portfolioperso-2opi.onrender.com/assets/projects/evenia-featured.png" />
 
   <!-- Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" />
 
   <!-- Structured Data -->
   <script type="application/ld+json">

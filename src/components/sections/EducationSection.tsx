@@ -176,3 +176,4 @@ export function EducationSection({ onOpenCertificate }: EducationSectionProps) {
         </section>
     );
 }
+

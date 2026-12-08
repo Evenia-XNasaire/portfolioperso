@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import type { ProjectItem } from '../../types/portfolio';
 import { TechBadge } from '../ui/TechBadge';
+import { ProjectCarousel } from '../ui/ProjectCarousel';
 
 interface ProjectDetailModalProps {
     project: ProjectItem | null;
@@ -19,7 +20,6 @@ interface ProjectDetailModalProps {
 
 export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps) {
     const dialogRef = useRef<HTMLDialogElement>(null);
-    const [activeMediaIndex, setActiveMediaIndex] = useState(0);
     const [showVideo, setShowVideo] = useState(false);
 
     useEffect(() => {
@@ -27,7 +27,6 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
         if (!dialog) return;
 
         if (project) {
-            setActiveMediaIndex(0);
             setShowVideo(false);
             if (!dialog.open) {
                 dialog.showModal();
@@ -43,24 +42,25 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
         }
     };
 
-    const activeSlide = project?.gallery[activeMediaIndex] ?? project?.gallery[0];
-
     return (
         <dialog
             ref={dialogRef}
             aria-labelledby={project ? `project-modal-title-${project.id}` : undefined}
             onClick={handleBackdropClick}
             onClose={onClose}
-            className="w-full max-w-5xl overflow-hidden bg-white text-slate-900 dark:bg-midnight-900 dark:text-slate-100"
+            className="w-[min(95dvw,78rem)] overflow-hidden bg-white text-slate-900 dark:bg-midnight-900 dark:text-slate-100"
         >
             {project && (
-                <div className="flex max-h-[88dvh] flex-col">
-                    {/* Sticky Header */}
-                    <div className="flex items-start justify-between gap-4 border-b border-slate-200 bg-slate-50/90 px-6 py-5 backdrop-blur dark:border-slate-800 dark:bg-midnight-950/90">
+                <div className="flex h-[min(90dvh,56rem)] flex-col">
+                    {/* Header */}
+                    <div className="flex shrink-0 items-start justify-between gap-4 border-b border-slate-200 bg-slate-50/95 px-5 py-4 backdrop-blur sm:px-7 dark:border-slate-800 dark:bg-midnight-950/95">
                         <div className="min-w-0">
                             <div className="mb-1.5 flex flex-wrap items-center gap-2">
                                 <span className="rounded-full bg-blue-600/10 px-3 py-0.5 font-mono text-xs font-semibold text-blue-700 dark:bg-sky-500/15 dark:text-sky-300">
                                     {project.category}
+                                </span>
+                                <span className="rounded-full border border-slate-200 bg-white px-3 py-0.5 font-mono text-xs font-semibold text-slate-700 dark:border-slate-700 dark:bg-midnight-900 dark:text-slate-200">
+                                    {project.roleBadge}
                                 </span>
                                 <span className="font-mono text-xs text-slate-500 dark:text-slate-400">
                                     {project.period}
@@ -73,7 +73,7 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
                                 {project.title}
                             </h1>
                             <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
-                                {project.contextBadge}
+                                {project.teamSummary}
                             </p>
                         </div>
 
@@ -89,132 +89,110 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
                     </div>
 
                     {/* Scrollable Body */}
-                    <div className="overflow-y-auto px-6 py-6 sm:px-8">
-                        {/* Media Showcase: Gallery & Optional Video Demo */}
-                        <div className="mb-8 space-y-4">
-                            {project.videoDemo && (
-                                <div className="flex flex-wrap gap-2">
-                                    <button
-                                        type="button"
-                                        onClick={() => setShowVideo(false)}
-                                        className={`inline-flex min-h-[42px] items-center gap-2 rounded-xl border px-4 py-2 text-xs font-semibold transition-colors ${
-                                            !showVideo
-                                                ? 'border-blue-600 bg-blue-600 text-white dark:border-sky-400 dark:bg-sky-500 dark:text-midnight-950'
-                                                : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-midnight-800 dark:text-slate-200'
-                                        }`}
-                                    >
-                                        <ImageIcon size={15} aria-hidden="true" />
-                                        <span>Captures réelles ({project.gallery.length})</span>
-                                    </button>
-                                    <button
-                                        type="button"
-                                        onClick={() => setShowVideo(true)}
-                                        className={`inline-flex min-h-[42px] items-center gap-2 rounded-xl border px-4 py-2 text-xs font-semibold transition-colors ${
-                                            showVideo
-                                                ? 'border-blue-600 bg-blue-600 text-white dark:border-sky-400 dark:bg-sky-500 dark:text-midnight-950'
-                                                : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-midnight-800 dark:text-slate-200'
-                                        }`}
-                                    >
-                                        <PlayCircle size={15} aria-hidden="true" />
-                                        <span>Démonstration vidéo</span>
-                                    </button>
-                                </div>
-                            )}
-
-                            {showVideo && project.videoDemo ? (
-                                <figure className="overflow-hidden rounded-2xl border border-slate-200 bg-midnight-950 dark:border-slate-800">
-                                    <video
-                                        controls
-                                        preload="none"
-                                        poster={project.videoDemo.poster}
-                                        width={1280}
-                                        height={650}
-                                        className="aspect-video w-full bg-black object-contain"
-                                    >
-                                        <source
-                                            src={project.videoDemo.src}
-                                            type={project.videoDemo.mimeType}
-                                        />
-                                        Votre navigateur ne prend pas en charge la lecture vidéo HTML5.
-                                    </video>
-                                    <figcaption className="border-t border-slate-800 bg-midnight-900 px-4 py-3 text-xs text-slate-300">
-                                        <strong className="font-semibold text-white">
-                                            {project.videoDemo.title} :
-                                        </strong>{' '}
-                                        {project.videoDemo.caption}
-                                    </figcaption>
-                                </figure>
-                            ) : (
-                                activeSlide && (
-                                    <div className="space-y-3">
-                                        <figure className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 dark:border-slate-800 dark:bg-midnight-950">
-                                            <img
-                                                src={activeSlide.src}
-                                                alt={activeSlide.alt}
-                                                width={1200}
-                                                height={680}
-                                                className="aspect-[16/9] w-full object-cover object-top"
-                                            />
-                                            <figcaption className="border-t border-slate-200 bg-white px-4 py-3 text-xs font-medium text-slate-600 dark:border-slate-800 dark:bg-midnight-950 dark:text-slate-300">
-                                                {activeSlide.caption}
-                                            </figcaption>
-                                        </figure>
-
-                                        {project.gallery.length > 1 && (
-                                            <div className="flex gap-2.5 overflow-x-auto pb-1">
-                                                {project.gallery.map((media, idx) => {
-                                                    const selected = idx === activeMediaIndex;
-                                                    return (
-                                                        <button
-                                                            key={media.src}
-                                                            type="button"
-                                                            onClick={() => setActiveMediaIndex(idx)}
-                                                            aria-label={`Afficher capture ${idx + 1}: ${media.caption}`}
-                                                            className={`relative h-16 w-28 shrink-0 overflow-hidden rounded-xl border-2 transition-all ${
-                                                                selected
-                                                                    ? 'border-blue-600 ring-2 ring-blue-500/30 dark:border-sky-400 dark:ring-sky-400/30'
-                                                                    : 'border-slate-200 opacity-70 hover:opacity-100 dark:border-slate-800'
-                                                            }`}
-                                                        >
-                                                            <img
-                                                                src={media.src}
-                                                                alt=""
-                                                                loading="lazy"
-                                                                className="h-full w-full object-cover object-top"
-                                                            />
-                                                        </button>
-                                                    );
-                                                })}
-                                            </div>
-                                        )}
+                    <div className="min-h-0 flex-1 overflow-y-auto px-5 py-6 sm:px-8">
+                        {/* Top 12-Column Case Study Split: Media Left + Context & Tech Right */}
+                        <div className="mb-8 grid grid-cols-1 gap-7 lg:grid-cols-12">
+                            <div className="space-y-3 lg:col-span-7">
+                                {project.videoDemo && (
+                                    <div className="flex flex-wrap gap-2">
+                                        <button
+                                            type="button"
+                                            onClick={() => setShowVideo(false)}
+                                            className={`inline-flex min-h-[42px] items-center gap-2 rounded-xl border px-4 py-2 text-xs font-semibold transition-colors ${
+                                                !showVideo
+                                                    ? 'border-blue-600 bg-blue-600 text-white dark:border-sky-400 dark:bg-sky-500 dark:text-midnight-950'
+                                                    : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-midnight-800 dark:text-slate-200'
+                                            }`}
+                                        >
+                                            <ImageIcon size={15} aria-hidden="true" />
+                                            <span>Galerie ({project.gallery.length})</span>
+                                        </button>
+                                        <button
+                                            type="button"
+                                            onClick={() => setShowVideo(true)}
+                                            className={`inline-flex min-h-[42px] items-center gap-2 rounded-xl border px-4 py-2 text-xs font-semibold transition-colors ${
+                                                showVideo
+                                                    ? 'border-blue-600 bg-blue-600 text-white dark:border-sky-400 dark:bg-sky-500 dark:text-midnight-950'
+                                                    : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-midnight-800 dark:text-slate-200'
+                                            }`}
+                                        >
+                                            <PlayCircle size={15} aria-hidden="true" />
+                                            <span>Démonstration vidéo</span>
+                                        </button>
                                     </div>
-                                )
-                            )}
-                        </div>
+                                )}
 
-                        {/* Problem & Personal Contribution */}
-                        <div className="mb-8 grid grid-cols-1 gap-6 md:grid-cols-2">
-                            <section className="rounded-2xl border border-slate-200 bg-slate-50/80 p-5 dark:border-slate-800 dark:bg-midnight-950/70">
-                                <h2 className="font-display text-base font-bold text-slate-900 dark:text-white">
-                                    Problème adressé
-                                </h2>
-                                <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                                    {project.problemSolved}
-                                </p>
-                            </section>
+                                {showVideo && project.videoDemo ? (
+                                    <figure className="overflow-hidden rounded-2xl border border-slate-200 bg-midnight-950 dark:border-slate-800">
+                                        <video
+                                            controls
+                                            preload="none"
+                                            poster={project.videoDemo.poster}
+                                            width={1280}
+                                            height={720}
+                                            className="aspect-[16/10] w-full bg-black object-contain"
+                                        >
+                                            <source
+                                                src={project.videoDemo.src}
+                                                type={project.videoDemo.mimeType}
+                                            />
+                                            Votre navigateur ne prend pas en charge la lecture vidéo HTML5.
+                                        </video>
+                                        <figcaption className="border-t border-slate-800 bg-midnight-900 px-4 py-3 text-xs text-slate-300">
+                                            <strong className="font-semibold text-white">
+                                                {project.videoDemo.title} :
+                                            </strong>{' '}
+                                            {project.videoDemo.caption}
+                                        </figcaption>
+                                    </figure>
+                                ) : (
+                                    <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 dark:border-slate-800 dark:bg-midnight-950">
+                                        <ProjectCarousel
+                                            slides={project.gallery}
+                                            projectTitle={project.title}
+                                            aspectClassName="aspect-[16/10]"
+                                            imageFit="contain"
+                                            intervalMs={4500}
+                                            showThumbnails
+                                        />
+                                    </div>
+                                )}
+                            </div>
 
-                            <section className="rounded-2xl border border-slate-200 bg-slate-50/80 p-5 dark:border-slate-800 dark:bg-midnight-950/70">
-                                <h2 className="font-display text-base font-bold text-slate-900 dark:text-white">
-                                    Contribution personnelle
-                                </h2>
-                                <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                                    {project.personalContribution}
-                                </p>
-                            </section>
+                            <div className="flex flex-col gap-4 lg:col-span-5">
+                                <section className="rounded-2xl border border-slate-200 bg-slate-50/80 p-5 dark:border-slate-800 dark:bg-midnight-950/70">
+                                    <h2 className="font-display text-sm font-bold uppercase tracking-wider text-blue-700 dark:text-sky-400">
+                                        Problème adressé
+                                    </h2>
+                                    <p className="mt-2 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+                                        {project.problemSolved}
+                                    </p>
+                                </section>
+
+                                <section className="rounded-2xl border border-slate-200 bg-slate-50/80 p-5 dark:border-slate-800 dark:bg-midnight-950/70">
+                                    <h2 className="font-display text-sm font-bold uppercase tracking-wider text-blue-700 dark:text-sky-400">
+                                        Rôle &amp; Contribution
+                                    </h2>
+                                    <p className="mt-2 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+                                        {project.personalContribution}
+                                    </p>
+                                </section>
+
+                                <section className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-midnight-950/40">
+                                    <h2 className="font-display text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                                        Stack technologique
+                                    </h2>
+                                    <div className="mt-3 flex flex-wrap gap-2">
+                                        {project.technologies.map((tech) => (
+                                            <TechBadge key={tech} label={tech} variant="accent" />
+                                        ))}
+                                    </div>
+                                </section>
+                            </div>
                         </div>
 
                         {/* Architecture */}
-                        <section className="mb-8 rounded-2xl border border-blue-500/20 bg-blue-50/50 p-6 dark:border-sky-400/20 dark:bg-sky-500/5">
+                        <section className="mb-7 rounded-2xl border border-blue-500/20 bg-blue-50/50 p-6 dark:border-sky-400/20 dark:bg-sky-500/5">
                             <div className="flex items-center gap-2.5">
                                 <Layers
                                     size={18}
@@ -245,7 +223,7 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
                         </section>
 
                         {/* Features Implemented vs In Progress */}
-                        <div className="mb-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
+                        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
                             <section className="rounded-2xl border border-slate-200 p-5 dark:border-slate-800">
                                 <div className="mb-3 flex items-center gap-2 text-emerald-700 dark:text-emerald-400">
                                     <CheckCircle2 size={18} aria-hidden="true" />
@@ -267,62 +245,33 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
                                 </ul>
                             </section>
 
-                            <section className="rounded-2xl border border-slate-200 p-5 dark:border-slate-800">
-                                {project.inProgressFeatures && project.inProgressFeatures.length > 0 ? (
-                                    <>
-                                        <div className="mb-3 flex items-center gap-2 text-amber-600 dark:text-amber-400">
-                                            <Clock3 size={18} aria-hidden="true" />
-                                            <h2 className="font-display text-base font-bold text-slate-900 dark:text-white">
-                                                Modules en cours d’amélioration
-                                            </h2>
-                                        </div>
-                                        <ul className="space-y-2.5 text-sm text-slate-600 dark:text-slate-300">
-                                            {project.inProgressFeatures.map((feat) => (
-                                                <li key={feat} className="flex items-start gap-2.5">
-                                                    <Clock3
-                                                        size={16}
-                                                        aria-hidden="true"
-                                                        className="mt-0.5 shrink-0 text-amber-600 dark:text-amber-400"
-                                                    />
-                                                    <span>{feat}</span>
-                                                </li>
-                                            ))}
-                                        </ul>
-                                    </>
-                                ) : (
-                                    <>
+                            {project.inProgressFeatures && project.inProgressFeatures.length > 0 && (
+                                <section className="rounded-2xl border border-amber-500/25 bg-amber-50/40 p-5 dark:border-amber-400/20 dark:bg-amber-500/5">
+                                    <div className="mb-3 flex items-center gap-2 text-amber-700 dark:text-amber-400">
+                                        <Clock3 size={18} aria-hidden="true" />
                                         <h2 className="font-display text-base font-bold text-slate-900 dark:text-white">
-                                            Technologies mobilisées
+                                            Modules en cours d’amélioration
                                         </h2>
-                                        <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
-                                            Socle technique sélectionné pour répondre aux contraintes de maintenabilité, d’interface et de déploiement.
-                                        </p>
-                                        <div className="mt-4 flex flex-wrap gap-2">
-                                            {project.technologies.map((tech) => (
-                                                <TechBadge key={tech} label={tech} variant="accent" />
-                                            ))}
-                                        </div>
-                                    </>
-                                )}
-                            </section>
+                                    </div>
+                                    <ul className="space-y-2.5 text-sm text-slate-700 dark:text-slate-300">
+                                        {project.inProgressFeatures.map((feat) => (
+                                            <li key={feat} className="flex items-start gap-2.5">
+                                                <Clock3
+                                                    size={16}
+                                                    aria-hidden="true"
+                                                    className="mt-0.5 shrink-0 text-amber-600 dark:text-amber-400"
+                                                />
+                                                <span>{feat}</span>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </section>
+                            )}
                         </div>
-
-                        {project.inProgressFeatures && project.inProgressFeatures.length > 0 && (
-                            <div className="mb-6">
-                                <h2 className="mb-3 font-display text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                                    Technologies mobilisées
-                                </h2>
-                                <div className="flex flex-wrap gap-2">
-                                    {project.technologies.map((tech) => (
-                                        <TechBadge key={tech} label={tech} variant="accent" />
-                                    ))}
-                                </div>
-                            </div>
-                        )}
                     </div>
 
                     {/* Footer Actions */}
-                    <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 bg-slate-50 px-6 py-4 dark:border-slate-800 dark:bg-midnight-950">
+                    <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-slate-200 bg-slate-50 px-5 py-4 sm:px-8 dark:border-slate-800 dark:bg-midnight-950">
                         <div className="flex flex-wrap gap-3">
                             <a
                                 href={project.liveUrl}
@@ -342,7 +291,7 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
                                     className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 transition-colors hover:border-slate-400 dark:border-slate-700 dark:bg-midnight-800 dark:text-slate-100"
                                 >
                                     <Github size={16} aria-hidden="true" />
-                                    <span>Dépôt GitHub</span>
+                                    <span>GitHub</span>
                                 </a>
                             )}
                         </div>

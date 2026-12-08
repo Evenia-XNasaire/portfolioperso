@@ -23,3 +23,4 @@ export function ThemeToggle({ isDark, onToggle }: ThemeToggleProps) {
         </button>
     );
 }
+

@@ -32,12 +32,12 @@ export const educationTimeline: EducationItem[] = [
 export const experienceItems: ExperienceItem[] = [
     {
         id: 'arited-fullstack',
-        role: 'Développeur Principal Full-Stack — Evenia Ticket',
+        role: 'Développeur Full-Stack (Binôme avec tuteur technique) — Evenia Ticket',
         organization: 'ARITeD (Evenia Anngara / Evenia Ticket)',
         organizationUrl: 'https://evenia.arited.org',
         period: '2023 – présent',
         summary:
-            'Pilotage technique et contribution active à la conception, à l’évolution et à l’intégration des composantes frontend, backend et base de données de la plateforme de billetterie.',
+            'Développement réalisé en équipe de deux avec mon tuteur technique : participation au pilotage du développement, à la conception et à l’intégration des composantes frontend, backend et base de données.',
         bullets: [
             'Architecture applicative Laravel / PHP / React et modélisation PostgreSQL.',
             'Génération de QR Codes, contrôle d’accès, gestion des organisateurs et tableaux de bord.',
@@ -48,16 +48,15 @@ export const experienceItems: ExperienceItem[] = [
     },
     {
         id: 'independent-platforms',
-        role: 'Concepteur & Développeur Full-Stack — Plateformes Web & Mobiles',
-        organization: 'Academia Connect · MarUnas · VisionLab',
+        role: 'Développeur unique (Cycle complet) — MarUnas, Academia Connect & VisionLab',
+        organization: 'Projet personnel & Réalisations indépendantes',
         period: '2025 – présent',
         summary:
-            'Conception complète de systèmes multi-acteurs et d’applications scientifiques : de la modélisation UML/BPMN aux API REST Spring Boot et au déploiement Docker/AWS.',
+            'Conception, modélisation, codification, déploiement et maintenance assurés en tant que seul développeur sur trois plateformes complètes (dont MarUnas comme projet personnel).',
         bullets: [
+            'MarUnas (projet personnel) : marketplace e-commerce multi-boutiques, catalogues, commandes et logistique.',
             'Academia Connect : plateforme multi-établissements de gestion académique et administrative.',
-            'MarUnas : marketplace e-commerce orientée digitalisation des commerçants et logistique.',
             'VisionLab : laboratoire web interactif de traitement d’images réalisé à l’Université de Yaoundé I.',
         ],
     },
 ];
-

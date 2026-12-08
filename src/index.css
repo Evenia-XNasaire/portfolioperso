@@ -69,13 +69,31 @@
     scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
 }
 
-/* Fallback for browsers lacking :has() on :root */
+/* Explicit class fallbacks alongside color-scheme & light-dark() */
 html.dark {
     color-scheme: dark;
+    --surface-page: var(--surface-page-dark);
+    --surface-card: var(--surface-card-dark);
+    --surface-elevated: var(--surface-elevated-dark);
+    --ink-primary: var(--ink-primary-dark);
+    --ink-muted: var(--ink-muted-dark);
+    --accent-color: var(--accent-dark);
+    --border-subtle: var(--border-subtle-dark);
+    --scrollbar-track: #0b1429;
+    --scrollbar-thumb: #475569;
 }
 
 html:not(.dark) {
     color-scheme: light;
+    --surface-page: var(--surface-page-light);
+    --surface-card: var(--surface-card-light);
+    --surface-elevated: var(--surface-elevated-light);
+    --ink-primary: var(--ink-primary-light);
+    --ink-muted: var(--ink-muted-light);
+    --accent-color: var(--accent-light);
+    --border-subtle: var(--border-subtle-light);
+    --scrollbar-track: #e2e8f0;
+    --scrollbar-thumb: #64748b;
 }
 
 @supports not (scrollbar-color: auto) {
@@ -196,21 +214,24 @@ p {
     }
 }
 
-/* Scrollspy native CSS support + fallback */
+/* Scrollspy styling managed by React active state without overriding light-mode pill contrast */
 .scrollspy-nav {
     scroll-target-group: auto;
 }
 
-.scrollspy-link:is(:target-current, .target-current) {
-    color: var(--accent-color);
+.scrollspy-link.nav-active-pill {
     font-weight: 600;
+}
+
+html:not(.dark) .scrollspy-link.nav-active-pill {
+    color: #ffffff;
 }
 
 /* Native <dialog> modal scroll lock & discrete top-layer entry/exit transitions */
 dialog:modal {
     overscroll-behavior: contain;
-    max-width: min(94dvw, 68rem);
-    max-height: 90dvh;
+    max-width: min(95dvw, 82rem);
+    max-height: 92dvh;
     margin: auto;
     padding: 0;
     border-radius: 1.5rem;
@@ -218,6 +239,13 @@ dialog:modal {
     background-color: var(--surface-card);
     color: var(--ink-primary);
     box-shadow: 0 25px 70px rgba(2, 6, 23, 0.45);
+}
+
+#mobile-navigation-drawer:modal {
+    max-width: none;
+    max-height: 100dvh;
+    margin: 0 0 0 auto;
+    border-radius: 1.5rem 0 0 1.5rem;
 }
 
 dialog::backdrop {

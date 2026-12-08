@@ -8,6 +8,7 @@ import {
     ExternalLink,
     Globe,
     Linkedin,
+    Loader2,
     Mail,
     MapPin,
     Phone,
@@ -29,7 +30,9 @@ interface ContactFormValues {
 type FieldName = 'name' | 'email' | 'subject' | 'message';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const CONTACT_ENDPOINT = import.meta.env.VITE_CONTACT_ENDPOINT?.trim() || '';
+const CUSTOM_CONTACT_ENDPOINT = import.meta.env.VITE_CONTACT_ENDPOINT?.trim() || '';
+const ACTIVE_CONTACT_ENDPOINT =
+    CUSTOM_CONTACT_ENDPOINT || `https://formsubmit.co/ajax/${profileData.contact.email}`;
 
 export function ContactSection() {
     const [values, setValues] = useState<ContactFormValues>({
@@ -49,7 +52,7 @@ export function ContactSection() {
 
     const [errors, setErrors] = useState<Partial<Record<FieldName, string>>>({});
     const [submitState, setSubmitState] = useState<
-        'idle' | 'submitting' | 'sent-api' | 'prepared-mailto' | 'error'
+        'idle' | 'submitting' | 'sent-api' | 'activation-needed' | 'error'
     >('idle');
     const [statusMessage, setStatusMessage] = useState<string>('');
     const [copiedEmail, setCopiedEmail] = useState(false);
@@ -121,20 +124,38 @@ export function ContactSection() {
         else if (nextErrors.message) messageRef.current?.focus();
     };
 
-    const buildFormattedBody = () =>
-        `Nom : ${values.name.trim()}\nEmail : ${values.email.trim()}\n\n${values.message.trim()}`;
+    const buildFormattedBody = () => {
+        const parts: string[] = [];
+        if (values.name.trim()) parts.push(`Nom : ${values.name.trim()}`);
+        if (values.email.trim()) parts.push(`Email : ${values.email.trim()}`);
+        if (values.message.trim()) {
+            if (parts.length > 0) parts.push('');
+            parts.push(values.message.trim());
+        }
+        return parts.join('\n');
+    };
 
-    const buildMailtoHref = () =>
-        `mailto:${profileData.contact.email}?subject=${encodeURIComponent(
-            `[Portfolio] ${values.subject.trim()}`
-        )}&body=${encodeURIComponent(buildFormattedBody())}`;
+    const buildMailtoHref = () => {
+        const subjectText = values.subject.trim()
+            ? `[Portfolio] ${values.subject.trim()}`
+            : 'Contact via Portfolio';
+        const bodyText = buildFormattedBody();
+        return `mailto:${profileData.contact.email}?subject=${encodeURIComponent(subjectText)}${
+            bodyText ? `&body=${encodeURIComponent(bodyText)}` : ''
+        }`;
+    };
 
-    const buildGmailHref = () =>
-        `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+    const buildGmailHref = () => {
+        const subjectText = values.subject.trim()
+            ? `[Portfolio] ${values.subject.trim()}`
+            : 'Contact via Portfolio';
+        const bodyText = buildFormattedBody();
+        return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
             profileData.contact.email
-        )}&su=${encodeURIComponent(
-            `[Portfolio] ${values.subject.trim()}`
-        )}&body=${encodeURIComponent(buildFormattedBody())}`;
+        )}&su=${encodeURIComponent(subjectText)}${
+            bodyText ? `&body=${encodeURIComponent(bodyText)}` : ''
+        }`;
+    };
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
@@ -187,54 +208,109 @@ export function ContactSection() {
             return;
         }
 
-        lastSubmitRef.current = now;
+        setSubmitState('submitting');
+        setStatusMessage('Envoi direct du message en cours...');
 
-        if (CONTACT_ENDPOINT) {
-            setSubmitState('submitting');
-            setStatusMessage('');
-            try {
-                const response = await fetch(CONTACT_ENDPOINT, {
+        const trimmedName = values.name.trim();
+        const trimmedEmail = values.email.trim();
+        const trimmedSubject = values.subject.trim();
+        const trimmedMessage = values.message.trim();
+
+        const controller = new AbortController();
+        const timeoutId = window.setTimeout(() => controller.abort(), 12000);
+
+        try {
+            let response: Response;
+            if (CUSTOM_CONTACT_ENDPOINT) {
+                response = await fetch(ACTIVE_CONTACT_ENDPOINT, {
                     method: 'POST',
+                    signal: controller.signal,
                     headers: {
                         'Content-Type': 'application/json',
                         Accept: 'application/json',
                     },
                     body: JSON.stringify({
-                        name: values.name.trim(),
-                        email: values.email.trim(),
-                        subject: values.subject.trim(),
-                        message: values.message.trim(),
+                        name: trimmedName,
+                        email: trimmedEmail,
+                        subject: trimmedSubject,
+                        message: trimmedMessage,
+                        _subject: `[Portfolio] ${trimmedSubject}`,
+                        _replyto: trimmedEmail,
+                        _template: 'table',
+                        _captcha: 'false',
+                        _honey: values.honeypot,
+                        _url: window.location.href,
                         source: 'portfolio-nasaire',
                     }),
                 });
+            } else {
+                // FormData avoids an extra CORS preflight OPTIONS request on FormSubmit AJAX
+                const formData = new FormData();
+                formData.append('name', trimmedName);
+                formData.append('email', trimmedEmail);
+                formData.append('subject', trimmedSubject);
+                formData.append('message', trimmedMessage);
+                formData.append('_subject', `[Portfolio] ${trimmedSubject}`);
+                formData.append('_replyto', trimmedEmail);
+                formData.append('_template', 'table');
+                formData.append('_captcha', 'false');
+                formData.append('_honey', values.honeypot);
+                formData.append('_url', window.location.href);
+                formData.append('source', 'portfolio-nasaire');
 
-                if (!response.ok) {
-                    throw new Error(`HTTP ${response.status}`);
-                }
-
-                setSubmitState('sent-api');
-                setStatusMessage(
-                    'Votre message a bien été transmis. Je vous répondrai dans les plus brefs délais.'
-                );
-                setValues({ name: '', email: '', subject: '', message: '', honeypot: '' });
-                setTouched({ name: false, email: false, subject: false, message: false });
-                setErrors({});
-            } catch {
-                setSubmitState('error');
-                setStatusMessage(
-                    `L’envoi via le service configuré a échoué. Vous pouvez m’écrire directement à ${profileData.contact.email}.`
-                );
+                response = await fetch(ACTIVE_CONTACT_ENDPOINT, {
+                    method: 'POST',
+                    signal: controller.signal,
+                    headers: {
+                        Accept: 'application/json',
+                    },
+                    body: formData,
+                });
             }
-            return;
-        }
 
-        // Static site fallback when no VITE_CONTACT_ENDPOINT is configured
-        const mailtoLink = buildMailtoHref();
-        window.location.href = mailtoLink;
-        setSubmitState('prepared-mailto');
-        setStatusMessage(
-            'Votre message est prêt dans votre client e-mail. Si aucune application ne s’est ouverte, utilisez les options directes ci-dessous.'
-        );
+            const payload = (await response.json().catch(() => null)) as {
+                success?: boolean | string;
+                message?: string;
+            } | null;
+
+            const isExplicitFailure =
+                payload?.success === false || payload?.success === 'false';
+            const needsActivation =
+                isExplicitFailure &&
+                typeof payload?.message === 'string' &&
+                /activat/i.test(payload.message);
+
+            if (needsActivation) {
+                setSubmitState('activation-needed');
+                setStatusMessage(
+                    `Première activation du relais e-mail requise : un lien d’activation unique vient d’être envoyé à ${profileData.contact.email}. Vous pouvez aussi envoyer ce message immédiatement via Gmail ci-dessous.`
+                );
+                return;
+            }
+
+            if (!response.ok || isExplicitFailure) {
+                throw new Error(payload?.message || `HTTP ${response.status}`);
+            }
+
+            lastSubmitRef.current = now;
+            setSubmitState('sent-api');
+            setStatusMessage(
+                `Votre message a bien été envoyé directement à ${profileData.contact.email}. Je vous répondrai dans les plus brefs délais.`
+            );
+            setValues({ name: '', email: '', subject: '', message: '', honeypot: '' });
+            setTouched({ name: false, email: false, subject: false, message: false });
+            setErrors({});
+        } catch (err) {
+            const isTimeout = err instanceof DOMException && err.name === 'AbortError';
+            setSubmitState('error');
+            setStatusMessage(
+                isTimeout
+                    ? 'Le serveur de messagerie met trop de temps à répondre. Utilisez « Envoyer via Gmail Web » ci-dessous pour transmettre immédiatement votre message déjà saisi.'
+                    : 'L’envoi direct n’a pas abouti pour le moment. Vous pouvez transmettre ce message en un clic via Gmail Web ou votre client e-mail.'
+            );
+        } finally {
+            window.clearTimeout(timeoutId);
+        }
     };
 
     const copyEmailAddress = async () => {
@@ -431,17 +507,19 @@ export function ContactSection() {
                             </div>
 
                             <form onSubmit={handleSubmit} noValidate className="space-y-5">
-                                {/* Honeypot field hidden from human users & assistive tech */}
+                                {/* Honeypot field hidden from human users & password managers */}
                                 <div className="visually-hidden" aria-hidden="true">
-                                    <label htmlFor="contact-company-website">
-                                        Site web (ne pas remplir)
+                                    <label htmlFor="contact-trap-hp">
+                                        Ne pas remplir ce champ
                                     </label>
                                     <input
-                                        id="contact-company-website"
-                                        name="company_website"
+                                        id="contact-trap-hp"
+                                        name="_gotcha"
                                         type="text"
                                         tabIndex={-1}
-                                        autoComplete="off"
+                                        autoComplete="new-password"
+                                        data-lpignore="true"
+                                        data-1p-ignore="true"
                                         value={values.honeypot}
                                         onChange={(e) =>
                                             setValues((prev) => ({
@@ -627,14 +705,21 @@ export function ContactSection() {
                                     ref={liveStatusRef}
                                     role="status"
                                     aria-live="polite"
-                                    className={
-                                        submitState === 'idle' || submitState === 'submitting'
-                                            ? 'sr-only'
-                                            : ''
-                                    }
+                                    className={submitState === 'idle' ? 'sr-only' : ''}
                                 >
-                                    {(submitState === 'sent-api' ||
-                                        submitState === 'prepared-mailto') && (
+                                    {submitState === 'submitting' && (
+                                        <div className="rounded-2xl border border-blue-500/30 bg-blue-50 p-4 text-sm text-blue-900 dark:border-sky-400/25 dark:bg-sky-500/10 dark:text-sky-200">
+                                            <div className="flex items-center gap-2.5">
+                                                <Loader2
+                                                    size={18}
+                                                    aria-hidden="true"
+                                                    className="shrink-0 animate-spin text-blue-600 dark:text-sky-400"
+                                                />
+                                                <p className="font-medium">{statusMessage}</p>
+                                            </div>
+                                        </div>
+                                    )}
+                                    {submitState === 'sent-api' && (
                                         <div className="rounded-2xl border border-emerald-500/30 bg-emerald-50 p-4 text-sm text-emerald-900 dark:border-emerald-400/25 dark:bg-emerald-500/10 dark:text-emerald-200">
                                             <div className="flex items-start gap-2.5">
                                                 <CheckCircle2
@@ -642,31 +727,42 @@ export function ContactSection() {
                                                     aria-hidden="true"
                                                     className="mt-0.5 shrink-0 text-emerald-600 dark:text-emerald-400"
                                                 />
+                                                <p className="font-medium">{statusMessage}</p>
+                                            </div>
+                                        </div>
+                                    )}
+
+                                    {submitState === 'activation-needed' && (
+                                        <div className="rounded-2xl border border-amber-500/35 bg-amber-50 p-4 text-sm text-amber-950 dark:border-amber-400/30 dark:bg-amber-500/10 dark:text-amber-100">
+                                            <div className="flex items-start gap-2.5">
+                                                <AlertCircle
+                                                    size={18}
+                                                    aria-hidden="true"
+                                                    className="mt-0.5 shrink-0 text-amber-600 dark:text-amber-400"
+                                                />
                                                 <div className="space-y-2">
                                                     <p className="font-medium">{statusMessage}</p>
-                                                    {submitState === 'prepared-mailto' && (
-                                                        <div className="flex flex-wrap gap-2 pt-1">
-                                                            <a
-                                                                href={buildGmailHref()}
-                                                                target="_blank"
-                                                                rel="noopener noreferrer"
-                                                                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg bg-emerald-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-800 dark:bg-emerald-500 dark:text-midnight-950"
-                                                            >
-                                                                <span>Ouvrir dans Gmail</span>
-                                                                <ExternalLink
-                                                                    size={13}
-                                                                    aria-hidden="true"
-                                                                />
-                                                            </a>
-                                                            <a
-                                                                href={`mailto:${profileData.contact.email}`}
-                                                                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-emerald-600/40 bg-white px-3 py-1.5 text-xs font-semibold text-emerald-800 dark:bg-midnight-900 dark:text-emerald-200"
-                                                            >
-                                                                <Mail size={13} aria-hidden="true" />
-                                                                <span>Lien mail direct</span>
-                                                            </a>
-                                                        </div>
-                                                    )}
+                                                    <div className="flex flex-wrap gap-2 pt-1">
+                                                        <a
+                                                            href={buildGmailHref()}
+                                                            target="_blank"
+                                                            rel="noopener noreferrer"
+                                                            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg bg-blue-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-800 dark:bg-sky-500 dark:text-midnight-950"
+                                                        >
+                                                            <span>Envoyer via Gmail Web</span>
+                                                            <ExternalLink
+                                                                size={13}
+                                                                aria-hidden="true"
+                                                            />
+                                                        </a>
+                                                        <a
+                                                            href={buildMailtoHref()}
+                                                            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-amber-600/40 bg-white px-3 py-1.5 text-xs font-semibold text-amber-900 dark:bg-midnight-900 dark:text-amber-200"
+                                                        >
+                                                            <Mail size={13} aria-hidden="true" />
+                                                            <span>Ouvrir client mail</span>
+                                                        </a>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
@@ -680,7 +776,32 @@ export function ContactSection() {
                                                     aria-hidden="true"
                                                     className="mt-0.5 shrink-0 text-red-600 dark:text-red-400"
                                                 />
-                                                <p className="font-medium">{statusMessage}</p>
+                                                <div className="space-y-2">
+                                                    <p className="font-medium">{statusMessage}</p>
+                                                    {values.message.trim().length >= 3 && (
+                                                        <div className="flex flex-wrap gap-2 pt-1">
+                                                            <a
+                                                                href={buildGmailHref()}
+                                                                target="_blank"
+                                                                rel="noopener noreferrer"
+                                                                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg bg-red-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-red-800 dark:bg-red-500 dark:text-white"
+                                                            >
+                                                                <span>Envoyer via Gmail Web</span>
+                                                                <ExternalLink
+                                                                    size={13}
+                                                                    aria-hidden="true"
+                                                                />
+                                                            </a>
+                                                            <a
+                                                                href={buildMailtoHref()}
+                                                                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-red-600/35 bg-white px-3 py-1.5 text-xs font-semibold text-red-800 dark:bg-midnight-900 dark:text-red-200"
+                                                            >
+                                                                <Mail size={13} aria-hidden="true" />
+                                                                <span>Ouvrir client mail</span>
+                                                            </a>
+                                                        </div>
+                                                    )}
+                                                </div>
                                             </div>
                                         </div>
                                     )}
@@ -690,24 +811,33 @@ export function ContactSection() {
                                     <button
                                         type="submit"
                                         disabled={submitState === 'submitting'}
-                                        className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-xl bg-blue-600 px-7 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-600/20 transition-all hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-sky-500 dark:text-midnight-950 dark:hover:bg-sky-400"
+                                        className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-xl bg-blue-700 px-7 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-700/20 transition-all hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-sky-500 dark:text-midnight-950 dark:hover:bg-sky-400"
                                     >
-                                        <Send size={17} aria-hidden="true" />
+                                        {submitState === 'submitting' ? (
+                                            <Loader2
+                                                size={17}
+                                                aria-hidden="true"
+                                                className="animate-spin"
+                                            />
+                                        ) : (
+                                            <Send size={17} aria-hidden="true" />
+                                        )}
                                         <span>
                                             {submitState === 'submitting'
                                                 ? 'Envoi en cours...'
-                                                : CONTACT_ENDPOINT
-                                                  ? 'Envoyer le message'
-                                                  : 'Préparer & envoyer par e-mail'}
+                                                : 'Envoyer le message'}
                                         </span>
                                     </button>
 
                                     <a
-                                        href={`mailto:${profileData.contact.email}`}
-                                        className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-slate-600 hover:text-blue-700 dark:text-slate-300 dark:hover:text-sky-400"
+                                        href={buildGmailHref()}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-slate-700 hover:text-blue-700 dark:text-slate-300 dark:hover:text-sky-400"
                                     >
                                         <Mail size={16} aria-hidden="true" />
-                                        <span>Écrire directement par e-mail</span>
+                                        <span>Envoyer via Gmail Web</span>
+                                        <ExternalLink size={13} aria-hidden="true" />
                                     </a>
                                 </div>
                             </form>
@@ -718,3 +848,4 @@ export function ContactSection() {
         </section>
     );
 }
+

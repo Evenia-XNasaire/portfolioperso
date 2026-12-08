@@ -47,16 +47,18 @@ npm run build
 npm run preview
 ```
 
-## Configuration du formulaire de contact (optionnelle)
+## Formulaire de contact et envoi direct d'e-mail
 
-Sans backend dédié, le formulaire valide les données côté client, applique une protection anti-spam (champ honeypot + délai minimum de saisie) et prépare l'e-mail via `mailto:` / Gmail Web.
+Le formulaire valide les données côté client, applique une protection anti-spam (champ honeypot `_honey`, délai minimum de saisie, cooldown anti-rafale) et envoie directement les messages via `https://formsubmit.co/ajax/nasairenassaramadji40@gmail.com` (avec repli automatique vers Gmail Web prérempli / `mailto:` en cas d'indisponibilité).
 
-Pour activer un envoi direct HTTP `POST` sans ouvrir le client mail (ex. Formspree, Getform ou API personnelle) :
+> Lors de la toute première soumission en ligne, FormSubmit envoie un e-mail d'activation unique (« Activate Form ») à `nasairenassaramadji40@gmail.com` pour confirmer la réception directe.
+
+Pour utiliser un autre endpoint (hash FormSubmit anonyme, Formspree ou API personnalisée) :
 
 1. Copiez `.env.example` vers `.env` (ou configurez la variable d'environnement sur Render).
 2. Renseignez :
    ```env
-   VITE_CONTACT_ENDPOINT=https://formspree.io/f/votre_id
+   VITE_CONTACT_ENDPOINT=https://formsubmit.co/ajax/votre_hash_ou_endpoint
    ```
 3. Redémarrez le serveur ou relancez le build.
 
@@ -66,3 +68,4 @@ Le dépôt inclut [`render.yaml`](./render.yaml) configuré pour un service stat
 - **Build Command** : `npm install && npm run build`
 - **Publish Directory** : `dist`
 - **Rewrite** : `/* -> /index.html`
+
