@@ -407,92 +407,90 @@ export function ProjectsSection({
                 )}
 
                 {/* Software Architecture & Modeling Gallery (ALL 8 UML & ALL 11 BPMN) */}
-                <Reveal className="mt-20">
-                    <div className="rounded-[2rem] border border-slate-200/90 bg-white p-6 shadow-sm sm:p-9 dark:border-slate-800 dark:bg-midnight-900/75">
-                        <div className="mb-8 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
-                            <div className="max-w-2xl">
-                                <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-blue-500/20 bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700 dark:border-sky-400/20 dark:bg-sky-500/10 dark:text-sky-300">
-                                    <Workflow size={14} aria-hidden="true" />
-                                    <span>Ingénierie &amp; Conception logicielle</span>
-                                </div>
-                                <h3 className="font-display text-2xl font-bold text-slate-900 sm:text-3xl dark:text-white">
-                                    Modélisation d’architecture (UML &amp; BPMN 2.0)
-                                </h3>
-                                <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                                    Au-delà du code, je formalise les systèmes complexes avant et pendant l’implémentation : architecture en composants, patrons GoF, automates à états finis et workflows métiers BPMN ({umlCount} diagrammes UML et {bpmnCount} processus BPMN issus de la conception du système CIVICA).
-                                </p>
+                <div className="mt-20 rounded-[2rem] border border-slate-200/90 bg-white p-6 shadow-sm sm:p-9 dark:border-slate-800 dark:bg-midnight-900/75">
+                    <Reveal className="mb-8 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+                        <div className="max-w-2xl">
+                            <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-blue-500/20 bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700 dark:border-sky-400/20 dark:bg-sky-500/10 dark:text-sky-300">
+                                <Workflow size={14} aria-hidden="true" />
+                                <span>Ingénierie &amp; Conception logicielle</span>
                             </div>
-
-                            <div className="flex flex-wrap gap-2" role="group" aria-label="Filtrer les diagrammes">
-                                {(
-                                    [
-                                        { id: 'ALL', label: `Tous (${architectureArtifacts.length})` },
-                                        { id: 'UML', label: `UML (${umlCount})` },
-                                        { id: 'BPMN', label: `BPMN (${bpmnCount})` },
-                                    ] as const
-                                ).map((tab) => (
-                                    <button
-                                        key={tab.id}
-                                        type="button"
-                                        onClick={() => setDiagramKind(tab.id)}
-                                        className={`min-h-[40px] rounded-xl border px-3.5 py-1.5 font-mono text-xs font-semibold transition-colors ${
-                                            diagramKind === tab.id
-                                                ? 'border-blue-600 bg-blue-600 text-white dark:border-sky-400 dark:bg-sky-500 dark:text-midnight-950'
-                                                : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-blue-400 dark:border-slate-700 dark:bg-midnight-950 dark:text-slate-300'
-                                        }`}
-                                    >
-                                        {tab.label}
-                                    </button>
-                                ))}
-                            </div>
+                            <h3 className="font-display text-2xl font-bold text-slate-900 sm:text-3xl dark:text-white">
+                                Modélisation d’architecture (UML &amp; BPMN 2.0)
+                            </h3>
+                            <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                                Au-delà du code, je formalise les systèmes complexes avant et pendant l’implémentation : architecture en composants, patrons GoF, automates à états finis et workflows métiers BPMN ({umlCount} diagrammes UML et {bpmnCount} processus BPMN issus de la conception du système CIVICA).
+                            </p>
                         </div>
 
-                        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                            {filteredDiagrams.map((artifact) => (
-                                <article
-                                    key={artifact.id}
-                                    className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/90 bg-slate-50/70 transition-all hover:border-blue-500/40 hover:bg-white hover:shadow-md dark:border-slate-800 dark:bg-midnight-950/70 dark:hover:border-sky-400/40 dark:hover:bg-midnight-950"
+                        <div className="flex flex-wrap gap-2" role="group" aria-label="Filtrer les diagrammes">
+                            {(
+                                [
+                                    { id: 'ALL', label: `Tous (${architectureArtifacts.length})` },
+                                    { id: 'UML', label: `UML (${umlCount})` },
+                                    { id: 'BPMN', label: `BPMN (${bpmnCount})` },
+                                ] as const
+                            ).map((tab) => (
+                                <button
+                                    key={tab.id}
+                                    type="button"
+                                    onClick={() => setDiagramKind(tab.id)}
+                                    className={`min-h-[40px] rounded-xl border px-3.5 py-1.5 font-mono text-xs font-semibold transition-colors ${
+                                        diagramKind === tab.id
+                                            ? 'border-blue-600 bg-blue-600 text-white dark:border-sky-400 dark:bg-sky-500 dark:text-midnight-950'
+                                            : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-blue-400 dark:border-slate-700 dark:bg-midnight-950 dark:text-slate-300'
+                                    }`}
                                 >
-                                    <button
-                                        type="button"
-                                        onClick={() => onSelectDiagram(artifact)}
-                                        aria-label={`Agrandir ${artifact.title}`}
-                                        className="relative block aspect-[16/10] w-full overflow-hidden border-b border-slate-200/80 bg-white text-left dark:border-slate-800"
-                                    >
-                                        <img
-                                            src={artifact.src}
-                                            alt={artifact.alt}
-                                            width={640}
-                                            height={400}
-                                            loading="lazy"
-                                            className="h-full w-full object-contain p-2 transition-transform duration-300 group-hover:scale-[1.03]"
-                                        />
-                                        <span className="absolute top-3 left-3 inline-flex items-center gap-1 rounded-md bg-midnight-900/85 px-2 py-0.5 font-mono text-[10px] font-bold text-white">
-                                            <Code2 size={11} aria-hidden="true" />
-                                            {artifact.kind}
-                                        </span>
-                                        <span className="absolute right-3 bottom-3 inline-flex items-center gap-1 rounded-lg bg-midnight-900/85 px-2.5 py-1 text-[11px] font-semibold text-white opacity-90 transition-opacity group-hover:opacity-100">
-                                            <Maximize2 size={12} aria-hidden="true" />
-                                            Agrandir
-                                        </span>
-                                    </button>
-
-                                    <div className="p-4">
-                                        <h4 className="font-display text-sm font-bold text-slate-900 dark:text-white">
-                                            {artifact.title}
-                                        </h4>
-                                        <p className="mt-1 text-xs font-medium text-blue-700 dark:text-sky-400">
-                                            {artifact.subtitle}
-                                        </p>
-                                        <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
-                                            {artifact.description}
-                                        </p>
-                                    </div>
-                                </article>
+                                    {tab.label}
+                                </button>
                             ))}
                         </div>
+                    </Reveal>
+
+                    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                        {filteredDiagrams.map((artifact) => (
+                            <article
+                                key={artifact.id}
+                                className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/90 bg-slate-50/70 transition-all hover:border-blue-500/40 hover:bg-white hover:shadow-md dark:border-slate-800 dark:bg-midnight-950/70 dark:hover:border-sky-400/40 dark:hover:bg-midnight-950"
+                            >
+                                <button
+                                    type="button"
+                                    onClick={() => onSelectDiagram(artifact)}
+                                    aria-label={`Agrandir ${artifact.title}`}
+                                    className="relative block aspect-[16/10] w-full overflow-hidden border-b border-slate-200/80 bg-white text-left dark:border-slate-800"
+                                >
+                                    <img
+                                        src={artifact.src}
+                                        alt={artifact.alt}
+                                        width={640}
+                                        height={400}
+                                        loading="lazy"
+                                        className="h-full w-full object-contain p-2 transition-transform duration-300 group-hover:scale-[1.03]"
+                                    />
+                                    <span className="absolute top-3 left-3 inline-flex items-center gap-1 rounded-md bg-midnight-900/85 px-2 py-0.5 font-mono text-[10px] font-bold text-white">
+                                        <Code2 size={11} aria-hidden="true" />
+                                        {artifact.kind}
+                                    </span>
+                                    <span className="absolute right-3 bottom-3 inline-flex items-center gap-1 rounded-lg bg-midnight-900/85 px-2.5 py-1 text-[11px] font-semibold text-white opacity-90 transition-opacity group-hover:opacity-100">
+                                        <Maximize2 size={12} aria-hidden="true" />
+                                        Agrandir
+                                    </span>
+                                </button>
+
+                                <div className="p-4">
+                                    <h4 className="font-display text-sm font-bold text-slate-900 dark:text-white">
+                                        {artifact.title}
+                                    </h4>
+                                    <p className="mt-1 text-xs font-medium text-blue-700 dark:text-sky-400">
+                                        {artifact.subtitle}
+                                    </p>
+                                    <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                                        {artifact.description}
+                                    </p>
+                                </div>
+                            </article>
+                        ))}
                     </div>
-                </Reveal>
+                </div>
             </div>
         </section>
     );
